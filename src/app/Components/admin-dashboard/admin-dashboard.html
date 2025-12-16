@@ -1,0 +1,88 @@
+<body>
+  <nav class="navbar">
+    <div class="navbar-title">AeroSecure</div>
+    <div class="navbar-admin">
+      <div>Admin<br />{{ adminName }}</div>
+    </div>
+  </nav>
+
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <h2 class="dashboard-title">AeroSecure Admin DashBoard</h2>
+      <div class="dashboard-welcome">
+        <b>{{ adminName }} ! Welcome To</b>
+      </div>
+      <div class="dashboard-subtitle">
+        AeroSecure Aircraft Maintainance &amp; Compliance Management System
+      </div>
+    </div>
+
+    <section class="quick-access-section">
+      <h3 class="quick-access-title">Quick Access Modules</h3>
+      <hr class="quick-access-underline" />
+      <div class="modules-row">
+        <div class="module-card">
+          <div class="module-name">Aircraft Registration</div>
+          <button class="module-btn" routerLink="/air-reg">Visit</button>
+        </div>
+        <div class="module-card">
+          <div class="module-name">Maintainance Scheduling</div>
+          <button class="module-btn" routerLink="/maintenance-load">Visit</button>
+        </div>
+        <div class="module-card">
+          <div class="module-name">Inventory Mangement</div>
+          <button class="module-btn">Visit</button>
+        </div>
+      </div>
+      <div class="modules-row">
+        <div class="module-card">
+          <div class="module-name">Compliance &amp; Safety Audits</div>
+          <button class="module-btn">Visit</button>
+        </div>
+        <div class="module-card">
+          <div class="module-name">Analysis &amp; Reports</div>
+          <button class="module-btn">Visit</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="aircrafts-section">
+      <h3 class="aircrafts-title">Recently Registered Aircrafts</h3>
+      <hr class="aircrafts-underline" />
+      <div class="aircrafts-table-wrapper">
+        <table class="aircrafts-table">
+          <thead>
+            <tr>
+              <th>Aircraft Id</th>
+              <th>Aircraft Model</th>
+              <th>Aircraft Name</th>
+              <th>Aircraft Location</th>
+              <th>Aircraft Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ac of aircrafts">
+              <td>{{ ac.aircraftId }}</td>
+              <td>{{ ac.model }}</td>
+              <td>{{ ac.name }}</td>
+              <td>{{ ac.location }}</td>
+              <td>
+                <span
+                  [ngClass]="{
+                    'status-active': ac.status == 'active',
+                    'status-under-maintenance': ac.status === 'under_maintenance',
+                    'status-retired': ac.status === 'retired'
+                  }"
+                  class="status-badge"
+                >
+                  {{ ac.status.replace('_', ' ') | titlecase }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  -->
+</body>
