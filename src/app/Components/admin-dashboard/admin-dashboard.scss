@@ -1,21 +1,15 @@
-* {
-  margin: 0;
-  padding: 0;
-}
+@use 'variables' as *;
 
 body {
-  background: #ffffff;
-  font-family: 'Inter', 'Poppins', Arial, sans-serif;
   margin: 0;
   padding: 0;
-  color: #000000;
+
   letter-spacing: 0.01em;
 }
 
 .dashboard-main {
   padding: 44px 0 0 0;
   min-height: 100vh;
-  background: #e8e8e8;
 }
 
 .dashboard-header {
@@ -23,37 +17,25 @@ body {
   margin-bottom: 50px;
   padding-bottom: 18px;
 }
-h2.dashboard-title {
-  color: #232323;
-  font-size: 1.8rem;
-  font-family: 'Poppins', 'Inter', Arial, sans-serif;
-  font-weight: 800;
-  display: inline-block;
-  padding: 20px 54px 20px 54px;
-  border-radius: 14px;
-  margin-bottom: 50px;
-  margin-top: 0;
-  letter-spacing: 1.1px;
-  box-shadow: 0 7px 12px rgba(0, 0, 0, 0.07);
-}
+
 .dashboard-welcome {
-  color: #232323;
-  font-size: 1.18rem;
-  font-weight: 600;
+  color: $text-dark;
   margin-top: 18px;
-  margin-bottom: 6px;
-  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+
+  h3 {
+    font-size: 2.5rem;
+  }
 }
 .dashboard-subtitle {
-  color: #444;
-  font-size: 1.09rem;
+  margin-top: 12px;
+  font-size: 1.2rem;
   font-weight: 500;
-
+  width: 700px;
+  line-height: 24px;
   display: inline-block;
   padding: 8px 24px;
   border-radius: 8px;
   margin-bottom: 32px;
-  font-family: 'Inter', Arial, sans-serif;
 }
 
 .quick-access-section {
@@ -61,19 +43,18 @@ h2.dashboard-title {
   max-width: 1200px;
   padding: 32px 32px 32px 32px;
   text-align: center;
+  background: linear-gradient(135deg, $secondary-blue, $primary-navy);
+  color: #ffffff;
 }
 .quick-access-title {
-  color: #232323;
-  font-size: 1.22rem;
-  font-weight: 700;
-  margin-bottom: 18px;
-  font-family: 'Poppins', 'Inter', Arial, sans-serif;
-  letter-spacing: 0.5px;
+  font-size: 1.6rem;
+  font-weight: 900;
+
+  margin-bottom: 32px;
 }
 .quick-access-underline {
   width: 180px;
   border: none;
-  border-top: 2.5px solid #bdbdbd;
   margin: 0 auto 30px auto;
 }
 .modules-row {
@@ -83,50 +64,46 @@ h2.dashboard-title {
   margin-bottom: 50px;
 }
 .module-card {
-  background: #232323;
-  border: 1.5px solid #444;
+  background: #ffffff;
+  color: $text-dark;
   border-radius: 14px;
-  width: 250px;
-  min-height: 140px;
+  width: 450px;
+  min-height: 280px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: 30px 30px 30px 30px;
   box-sizing: border-box;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.13);
-  /* transition: transform 0.13s cubic-bezier(.4,2,.6,1), box-shadow 0.13s; */
+  box-shadow: 0px 8px 24px rgb(0, 0, 0, 0.08);
   cursor: pointer;
 }
 .module-card:hover {
   transform: translateY(-4px) scale(1.015);
   box-shadow: 0 40px 40px rgba(0, 0, 0, 0.18);
-  background: #2c2c2c;
+  // background: $cold;
   transition: 0.3s ease;
 }
 .module-name {
-  font-size: 1.19rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+
+  font-weight: bolder;
   margin-bottom: 18px;
-  color: #fff;
-  font-family: 'Poppins', 'Inter', Arial, sans-serif;
 }
 .module-btn {
-  background: #fff;
-  color: #232323;
-  border: 2px solid #fff;
+  background: $text-dark;
+  border: none;
+  color: #ffffff;
   border-radius: 6px;
-  padding: 7px 28px;
-  font-size: 1.01rem;
+  padding: 9px 32px;
+  font-size: 1.2rem;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.15s, color 0.15s, border 0.15s;
-  font-family: 'Inter', Arial, sans-serif;
+  transition: all 0.15s;
 }
 .module-btn:hover {
-  background: #444;
-  color: #fff;
-  border: 2px solid #c3c3c3;
+  // background: $gradient;
+  padding: 10px 36px;
 }
 
 .aircrafts-section {
@@ -136,9 +113,7 @@ h2.dashboard-title {
   text-align: center;
 }
 .dashboard-title {
-  color: #232323;
   font-size: 2.3rem;
-  font-family: 'Poppins', 'Inter', Arial, sans-serif;
   font-weight: 800;
   display: inline-block;
   background: none;
@@ -150,17 +125,14 @@ h2.dashboard-title {
   box-shadow: none;
 }
 .dashboard-welcome {
-  color: #232323;
   font-size: 1.18rem;
   font-weight: 600;
   margin-top: 10px;
   margin-bottom: 4px;
-  font-family: 'Poppins', 'Inter', Arial, sans-serif;
   background: none;
   padding: 0;
 }
 .dashboard-subtitle {
-  color: #444;
   font-size: 1.09rem;
   font-weight: 500;
   background: none;
@@ -168,91 +140,89 @@ h2.dashboard-title {
   padding: 0;
   border-radius: 0;
   margin-bottom: 24px;
-  font-family: 'Inter', Arial, sans-serif;
 }
 
-.aircrafts-table th:first-child {
-  border-top-left-radius: 10px;
-}
-.aircrafts-table th:last-child {
-  border-top-right-radius: 10px;
-}
-.aircrafts-table td {
-  color: #232323;
-  background: #fff;
-  font-weight: 500;
-  border-bottom: 1px solid #d1d1d1;
-  border-top: none;
-  border-left: none;
-  border-right: none;
-  transition: 0.13s;
-}
+// .aircrafts-table th:first-child {
+//   border-top-left-radius: 10px;
+// }
+// .aircrafts-table th:last-child {
+//   border-top-right-radius: 10px;
+// }
+// .aircrafts-table td {
+//   color: #232323;
+//   background: #fff;
+//   font-weight: 500;
+//   border-bottom: 1px solid #d1d1d1;
+//   border-top: none;
+//   border-left: none;
+//   border-right: none;
+//   transition: 0.13s;
+// }
 
-h3.aircrafts-title {
-  font-size: 1.3rem;
-  margin-top: 75px;
-}
-.aircrafts-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: transparent;
-  font-family: 'Inter', Arial, sans-serif;
-  margin-top: 20px;
-}
-.aircrafts-table th,
-.aircrafts-table td {
-  padding: 15px 12px;
-  text-align: center;
-  font-size: 1.05rem;
-}
-.aircrafts-table th {
-  background: #232323;
-  color: #fff;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  border: none;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-}
+// h3.aircrafts-title {
+//   font-size: 1.3rem;
+//   margin-top: 75px;
+// }
+// .aircrafts-table {
+//   width: 100%;
+//   border-collapse: separate;
+//   border-spacing: 0;
+//   background: transparent;
+//   margin-top: 20px;
+// }
+// .aircrafts-table th,
+// .aircrafts-table td {
+//   padding: 15px 12px;
+//   text-align: center;
+//   font-size: 1.05rem;
+// }
+// .aircrafts-table th {
+//   background: #232323;
+//   color: #fff;
+//   font-weight: 700;
+//   letter-spacing: 0.5px;
+//   border: none;
+//   border-top-left-radius: 10px;
+//   border-top-right-radius: 10px;
+// }
 
-.aircrafts-table td {
-  color: #232323;
-  background: #fff;
-  font-weight: 500;
-  border-bottom: 1px solid #d1d1d1;
-  border-top: none;
-  border-left: 1px solid rgb(217, 217, 217);
-  border-right: none;
-  transition: 0.13s;
-}
+// .aircrafts-table td {
+//   color: #232323;
+//   background: #fff;
+//   font-weight: 500;
+//   border-bottom: 1px solid #d1d1d1;
+//   border-top: none;
+//   border-left: 1px solid rgb(217, 217, 217);
+//   border-right: none;
+//   transition: 0.13s;
+// }
 
-.aircrafts-table tr:hover td {
-  background: #f4f4f6;
-}
-.status-active {
-  background-color: rgb(0, 177, 0);
-  color: white;
-  font-weight: 400;
-  border: 1px solid black;
-  border-radius: 4px;
-  padding: 3px;
-}
+// .aircrafts-table tr:hover td {
+//   background: #f4f4f6;
+// }
+// .status-active {
+//   background-color: rgb(0, 177, 0);
+//   color: white;
+//   font-weight: 400;
+//   border: 1px solid black;
+//   border-radius: 4px;
+//   padding: 3px;
+// }
 
-.status-under-maintenance {
-  background-color: rgb(191, 181, 0);
-  color: white;
-  font-weight: 400;
-  border: 1px solid black;
-  border-radius: 4px;
-  padding: 3px;
-}
+// .status-under-maintenance {
+//   background-color: rgb(191, 181, 0);
+//   color: white;
+//   font-weight: 400;
+//   border: 1px solid black;
+//   border-radius: 4px;
+//   padding: 3px;
+// }
 
-.status-retired {
-  background-color: rgb(221, 29, 0);
-  color: white;
-  font-weight: 400;
-  border: 1px solid black;
-  border-radius: 4px;
-  padding: 3px;
-}
+// .status-retired {
+//   background-color: rgb(221, 29, 0);
+//   color: white;
+//   font-weight: 400;
+//   border: 1px solid black;
+//   border-radius: 4px;
+//   padding: 3px;
+// }
