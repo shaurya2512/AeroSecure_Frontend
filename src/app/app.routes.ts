@@ -21,4 +21,23 @@ export const routes: Routes = [
         (m) => m.MaintenanceScheduling
       ),
   },
+  {
+    path: 'inventory-mana',
+    loadComponent: () =>
+      import('./Components/inventory-management/inventory-management').then(
+        (m) => m.InventoryManagement
+      ),
+  },
+  {
+    path: 'comp-safe',
+    loadComponent: () =>
+      import('./Components/compliance-safetyaudits/compliance-safetyaudits').then(
+        (m) => m.ComplianceSafetyaudits
+      ),
+  },
+  {
+    path: 'anal-rep',
+    loadComponent: () =>
+      import('./Components/analysis-reports/analysis-reports').then((m) => m.AnalysisReports),
+  },
 ];

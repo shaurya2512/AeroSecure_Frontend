@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './admin-dashboard.scss',
 })
 export class AdminDashboard {
-  adminName = 'Sahil';
+  adminName = 'TeamSecure';
   aircrafts = [
     {
       aircraftId: 'AC1001',
