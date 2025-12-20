@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-aircraft-registration',
   imports: [],
   templateUrl: './aircraft-registration.html',
-  styleUrl: './aircraft-registration.css',
+  styleUrl: './aircraft-registration.scss',
 })
-export class AircraftRegistration {
-
-}
+export class AircraftRegistration {}

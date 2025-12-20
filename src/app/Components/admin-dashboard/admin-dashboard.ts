@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-admin-dashboard',
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './admin-dashboard.html',
-  styleUrl: './admin-dashboard.css',
+  styleUrl: './admin-dashboard.scss',
 })
 export class AdminDashboard {
   adminName = 'Sahil';

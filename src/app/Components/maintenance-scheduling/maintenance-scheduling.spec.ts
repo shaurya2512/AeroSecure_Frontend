@@ -8,9 +8,8 @@ describe('MaintenanceScheduling', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MaintenanceScheduling]
-    })
-    .compileComponents();
+      imports: [MaintenanceScheduling],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MaintenanceScheduling);
     component = fixture.componentInstance;

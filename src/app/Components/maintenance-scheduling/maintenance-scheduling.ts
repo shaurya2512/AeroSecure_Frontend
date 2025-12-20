@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-maintenance-scheduling',
   imports: [],
   templateUrl: './maintenance-scheduling.html',
-  styleUrl: './maintenance-scheduling.css',
+  styleUrl: './maintenance-scheduling.scss',
 })
-export class MaintenanceScheduling {
-
-}
+export class MaintenanceScheduling {}
