@@ -1,0 +1,276 @@
+@use 'variables' as *;
+
+.dashboard-main {
+  padding: 44px 0 0 0;
+  min-height: 100vh;
+  background: $bg-light;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 50px;
+  padding-bottom: 18px;
+}
+h2.dashboard-title {
+  color: #232323;
+  font-size: 1.8rem;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+  font-weight: 800;
+  display: inline-block;
+  padding: 20px 54px 20px 54px;
+  border-radius: 14px;
+  margin-bottom: 50px;
+  margin-top: 0;
+  letter-spacing: 1.1px;
+  box-shadow: 0 7px 12px rgba(0, 0, 0, 0.07);
+}
+
+.dashboard-welcome {
+  color: #232323;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+}
+
+/*    Registration Form CSS Starts Here      */
+
+.registration-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 20px 60px;
+  background: $border-light;
+}
+
+.registration-card {
+  width: 100%;
+  max-width: 960px;
+  background: $bg-light;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e5e5;
+  padding: 28px 28px 32px;
+}
+
+/* Title inside the card */
+.registration-title {
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #000000;
+  text-align: center;
+  margin: 8px 0 50px;
+}
+
+.registration-form {
+  width: 100%;
+}
+
+/* Grid / two-column rows */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+
+  margin-bottom: 18px;
+}
+
+/* Last Row of Register Button */
+.form-row:last-child {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+/* Form groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+.form-group label {
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #3a3a3a;
+  margin-bottom: 8px;
+}
+
+/* Inputs & selects */
+.registration-form input[type='text'],
+.registration-form input[type='date'],
+.registration-form select {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 0.98rem;
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+
+  background: #ffffff;
+  border: 1.4px solid #d9d9d9;
+  border-radius: 8px;
+  color: #222;
+
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+// .registration-form select {
+//   background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%),
+//     linear-gradient(135deg, #6b7280 50%, transparent 50%);
+//   background-position: calc(100% - 18px) calc(50% - 4px), calc(100% - 14px) calc(50% - 4px);
+//   background-size: 6px 6px, 6px 6px;
+//   background-repeat: no-repeat;
+//   padding-right: 34px;
+// }
+
+/*Register Aircraft Button */
+
+.register-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  min-width: 210px;
+  border: none;
+  border-radius: 8px;
+  background: $text-dark;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+  transition: background 0.15s ease, transform 0.03s ease;
+}
+
+.register-btn:hover {
+  background: $navy-blue;
+  transform: translateY(-1px);
+}
+
+/*Registered Aircrafts Table CSS */
+
+// .aircrafts-table tbody tr:nth-of-type(odd) td {
+//   background-color: #5f3232;
+// }
+// .aircrafts-table tbody tr:nth-of-type(even) td {
+//   background-color: #ffffff;
+// }
+
+.aircrafts-table tbody tr:nth-child(odd) {
+  background-color: $bg-light;
+  transition: background-color 0.5s ease;
+}
+.aircrafts-table tbody tr:nth-child(even) {
+  background-color: $border-light;
+  transition: background-color 0.5s ease;
+}
+
+.aircrafts-table tbody tr:hover {
+  background-color: #aaaaaa;
+}
+.aircrafts-table th:first-child {
+  border-top-left-radius: 10px;
+}
+.aircrafts-table th:last-child {
+  border-top-right-radius: 10px;
+}
+.aircrafts-table td {
+  color: #232323;
+  font-weight: 500;
+  border-bottom: 1px solid #d1d1d1;
+  // border-top: none;
+  // border-left: none;
+  // border-right: none;
+  border: 0.1px solid $gradient;
+  transition: 0.13s;
+}
+
+h3.aircrafts-title {
+  margin-top: 75px;
+  margin-bottom: 30px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #000000;
+}
+.aircrafts-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  font-family: 'Inter', Arial, sans-serif;
+  margin-top: 20px;
+}
+.aircrafts-table th,
+.aircrafts-table td {
+  padding: 15px 12px;
+  text-align: center;
+  font-size: 1.05rem;
+}
+.aircrafts-table th {
+  background: $text-dark;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border: none;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.status-active {
+  background-color: rgb(0, 177, 0);
+  color: white;
+  font-weight: 400;
+  border: 1px solid black;
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.status-under-maintenance {
+  background-color: rgb(212, 202, 0);
+  color: white;
+  font-weight: 500;
+  border: 1px solid black;
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.status-retired {
+  background-color: rgb(221, 29, 0);
+  color: white;
+  font-weight: 400;
+  border: 1px solid black;
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.manage-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  min-width: 210px;
+  border: none;
+  border-radius: 8px;
+  background: $navy-blue;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+  transition: background 0.15s ease, transform 0.03s ease;
+}
+
+.manage-btn:hover {
+  background: $cold;
+  transform: translateY(-1px);
+}
+
+/* CSS for Validators */
+
+.text-required > span {
+  color: red;
+}

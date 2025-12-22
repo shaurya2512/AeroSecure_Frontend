@@ -1,0 +1,85 @@
+<section>
+  <div class="container">
+    <div class="headings">
+      <h1>Fleet Management</h1>
+      <h2>Welcome Fleet Manager !</h2>
+    </div>
+    <div class="form-outer">
+      <div class="form-Details">
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Aircraft Id</label>
+              <input
+                type="text"
+                id="aircraftId"
+                name="aircraftId"
+                value="{{ aircraftDetails.aircraftId }}"
+              />
+            </div>
+            <div class="form-group">
+              <label>Aircraft Model </label>
+              <input
+                type="text"
+                id="aircraftModel"
+                name="aircraftModel"
+                value="{{ aircraftDetails.aircraftModel }}"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Aircraft Manufacturer</label>
+              <select
+                name="manufacturer"
+                id="manufacturer"
+                value="{{ aircraftDetails.manufacturer }}"
+              >
+                <option>Airbus</option>
+                <option>Boeing</option>
+                <option>ATR</option>
+                <option>Embraer</option>
+                <option>Bombardier</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="aircraftType">Aircraft Type</label>
+              <select
+                id="aircraftType"
+                name="aircraftType"
+                value="{{ aircraftDetails.aircraftType }}"
+              >
+                <option>Passenger</option>
+                <option>Cargo</option>
+                <option>Private/Business Jet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="currentLocation">Current Location</label>
+              <input
+                type="text"
+                id="currentLocation"
+                name="currentLocation"
+                value="{{ aircraftDetails.currentLocation }}"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="status" class="required">Status</label>
+              <select id="status" name="status" value="{{ aircraftDetails.status }}">
+                <option>ACTIVE</option>
+                <option>UNDER_MAINTENANCE</option>
+                <option>RETIRED</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
