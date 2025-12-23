@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { FleetManagement } from './Components/fleet-management/fleet-management';
+import { PageNotFound } from './Components/page-not-found/page-not-found';
 
 export const routes: Routes = [
   {
@@ -46,5 +47,9 @@ export const routes: Routes = [
     path: 'fleet-mana/:aircraftId/:aircraftModel/:manufacturer/:aircraftType/:currentLocation/:status',
     loadComponent: () =>
       import('./Components/fleet-management/fleet-management').then((m) => m.FleetManagement),
+  },
+  {
+    path: '**',
+    component: PageNotFound,
   },
 ];
