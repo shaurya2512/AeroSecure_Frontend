@@ -1,1 +1,216 @@
-<p>aircraft-registration works!</p>
+<body>
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <h2 class="dashboard-title">Aircraft Registration & Fleet Management</h2>
+      <div class="dashboard-welcome"><b>Welcome Fleet Manager !</b></div>
+    </div>
+
+    <section class="registration-section">
+      <div class="registration-card">
+        <h3 class="registration-title">Register New Aircraft</h3>
+
+        <form
+          class="registration-form"
+          [formGroup]="AircraftsRegistered"
+          (ngSubmit)="registerAircraft()"
+        >
+          <div class="form-row">
+            <div class="form-group">
+              <label for="aircraftId">Aircraft ID</label>
+              <input type="text" id="aircraftId" name="aircraftId" formControlName="aircraftId" />
+              <div class="text-required">
+                @if (AircraftsRegistered.controls['aircraftId'].touched &&
+                AircraftsRegistered.controls['aircraftId'].errors?.['required']) {
+
+                <span>*Aircraft ID is Required</span>
+                } @else if(AircraftsRegistered.controls['aircraftId'].touched &&
+                AircraftsRegistered.controls['aircraftId'].errors?.['minlength']) {
+                <span>*Minimum length for ID should be 5</span>
+                } @else if(AircraftsRegistered.controls['aircraftId'].touched &&
+                AircraftsRegistered.controls['aircraftId'].errors?.['maxlength']) {
+                <span>*Maximum length for ID should be 10</span>
+                }
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="aircraftModel">Aircraft Model</label>
+              <input
+                type="text"
+                id="aircraftModel"
+                name="aircraftModel"
+                formControlName="aircraftModel"
+              />
+
+              <div class="text-required">
+                @if(AircraftsRegistered.controls['aircraftModel'].touched &&
+                AircraftsRegistered.controls['aircraftModel'].errors?.['required']) {
+                <span>*Aircraft Model is required</span>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="manufacturer">Manufacturer</label>
+              <select id="manufacturer" name="manufacturer" formControlName="manufacturer">
+                <option>Airbus</option>
+                <option>Boeing</option>
+                <option>ATR</option>
+                <option>Embraer</option>
+                <option>Bombardier</option>
+              </select>
+
+              <div class="text-required">
+                @if(AircraftsRegistered.controls['manufacturer'].touched &&
+                AircraftsRegistered.controls['manufacturer'].errors?.['required']) {
+                <span>*Manufacturer is required</span>
+                }
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="aircraftType">Aircraft Type</label>
+              <select id="aircraftType" name="aircraftType" formControlName="aircraftType">
+                <option>Passenger</option>
+                <option>Cargo</option>
+                <option>Private/Business Jet</option>
+              </select>
+
+              <div class="text-required">
+                @if(AircraftsRegistered.controls['aircraftType'].touched &&
+                AircraftsRegistered.controls['aircraftType'].errors?.['required']) {
+                <span>*Aircraft Type is required</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="currentLocation">Current Location</label>
+              <input
+                type="text"
+                id="currentLocation"
+                name="currentLocation"
+                formControlName="currentLocation"
+              />
+
+              <div class="text-required">
+                @if(AircraftsRegistered.controls['currentLocation'].touched &&
+                AircraftsRegistered.controls['currentLocation'].errors?.['required']) {
+                <span>*Current Location is required</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="status" class="required">Status</label>
+              <select id="status" name="status" formControlName="status">
+                <option>ACTIVE</option>
+                <option>UNDER_MAINTENANCE</option>
+                <option>RETIRED</option>
+              </select>
+
+              <div class="text-required">
+                @if(AircraftsRegistered.controls['status'].touched &&
+                AircraftsRegistered.controls['status'].errors?.['required']) {
+                <span>*Status is required</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="registrationDate">Registration Date</label>
+              <input
+                type="date"
+                id="registrationDate"
+                name="registrationDate"
+                formControlName="registrationDate"
+              />
+
+              <div class="text-required">
+                @if(AircraftsRegistered.controls['registrationDate'].touched &&
+                AircraftsRegistered.controls['registrationDate'].errors?.['required']) {
+                <span>*Registration Date is required</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <button
+              type="submit"
+              class="register-btn"
+              [disabled]="AircraftsRegistered.invalid"
+              #submitButton
+            >
+              Register Aircraft
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!--Table of the Registered  Aircraft  Details-->
+
+    <section class="aircrafts-section">
+      <h3 class="aircrafts-title">Recently Registered Aircrafts</h3>
+
+      <div class="aircrafts-table-wrapper">
+        <table class="aircrafts-table">
+          <thead>
+            <tr>
+              <th>Aircraft Id</th>
+              <th>Aircraft Model</th>
+              <th>Manufacturer</th>
+              <th>Aircraft Type</th>
+              <th>Current Location</th>
+              <th>Aircraft Status</th>
+              <th>Registration Date</th>
+              <th>Fleet Management</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ac of recentlyRegistered">
+              <td>{{ ac.aircraftId }}</td>
+              <td>{{ ac.aircraftModel }}</td>
+              <td>{{ ac.manufacturer }}</td>
+              <td>{{ ac.aircraftType }}</td>
+              <td>{{ ac.currentLocation }}</td>
+              <td>
+                <span
+                  [ngClass]="{
+                    'status-active': ac.status == 'ACTIVE',
+                    'status-under-maintenance': ac.status === 'UNDER_MAINTENANCE',
+                    'status-retired': ac.status === 'RETIRED'
+                  }"
+                  class="status-badge"
+                >
+                  {{ ac.status.replace('_', ' ') | titlecase }}
+                </span>
+              </td>
+              <td>{{ ac.registrationDate | date : 'dd-MM-yyyy' }}</td>
+              <td>
+                <button
+                  class="manage-btn"
+                  [routerLink]="[
+                    '/fleet-mana',
+                    ac.aircraftId,
+                    ac.aircraftModel,
+                    ac.manufacturer,
+                    ac.aircraftType,
+                    ac.currentLocation,
+                    ac.status
+                  ]"
+                >
+                  Manage
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>

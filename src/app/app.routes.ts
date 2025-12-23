@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { FleetManagement } from './Components/fleet-management/fleet-management';
 
 export const routes: Routes = [
   {
@@ -39,5 +40,11 @@ export const routes: Routes = [
     path: 'anal-rep',
     loadComponent: () =>
       import('./Components/analysis-reports/analysis-reports').then((m) => m.AnalysisReports),
+  },
+
+  {
+    path: 'fleet-mana/:aircraftId/:aircraftModel/:manufacturer/:aircraftType/:currentLocation/:status',
+    loadComponent: () =>
+      import('./Components/fleet-management/fleet-management').then((m) => m.FleetManagement),
   },
 ];

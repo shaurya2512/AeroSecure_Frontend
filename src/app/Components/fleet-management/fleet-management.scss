@@ -1,0 +1,84 @@
+@use 'variables' as *;
+
+.headings {
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+.headings > h1 {
+  color: #232323;
+  font-size: 1.8rem;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+  font-weight: 800;
+  display: inline-block;
+  padding: 20px 54px 20px 54px;
+  border-radius: 14px;
+  margin-bottom: 50px;
+  margin-top: 20px;
+  letter-spacing: 1.1px;
+  box-shadow: 0 7px 12px rgba(0, 0, 0, 0.07);
+}
+
+.headings > h2 {
+  color: #232323;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+}
+
+/*Css for Form */
+
+.container .form-outer {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+}
+.container .form-Details {
+  width: 60%;
+  gap: 20px;
+  background: $bg-light;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  border: 1px solid #cdcdcd;
+  padding: 28px 28px 32px;
+}
+
+.container .form-Details .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+  margin-bottom: 18px;
+}
+
+.container .form-Details .form-row .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #3a3a3a;
+  margin-bottom: 8px;
+}
+
+.container .form-Details input[type='text'],
+.container .form-Details input[type='date'],
+.container .form-Details select {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 0.98rem;
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+
+  background: #ffffff;
+  border: 1.4px solid #d9d9d9;
+  border-radius: 8px;
+  color: #070707;
+
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
