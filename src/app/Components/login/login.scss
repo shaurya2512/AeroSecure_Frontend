@@ -1,0 +1,233 @@
+// /* =========================
+//    ROOT CONTAINER
+// ========================= */
+
+@use 'variables' as *;
+
+.auth-container {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  // background: #2a283d;
+  overflow: hidden;
+}
+
+/* LEFT IMAGE CONTAINER */
+.auth-image {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-logo {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.auth-logo img {
+  height: 36px;
+  width: auto;
+}
+
+.auth-logo span {
+  font-size: 30px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+/* COMMON SLIDE STYLE */
+.slide {
+  position: absolute;
+  inset: 0;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transition: transform 1s ease-in-out;
+}
+
+/* CURRENT IMAGE (VISIBLE & STILL) */
+.slide.active {
+  transform: translateX(0%);
+  z-index: 2;
+}
+
+/* NEXT IMAGE (OFFSCREEN RIGHT) */
+.slide.incoming {
+  transform: translateX(100%);
+  z-index: 1;
+}
+
+/* SLIDE RIGHT → LEFT */
+.auth-image.animate {
+  .slide.active {
+    transform: translateX(-100%);
+  }
+
+  .slide.incoming {
+    transform: translateX(0%);
+  }
+}
+
+/* TEXT OVERLAY */
+.image-overlay {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  z-index: 5;
+  color: #fff;
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+/* =========================
+   RIGHT FORM SIDE
+========================= */
+.auth-form {
+  width: 50%;
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ffffff;
+}
+
+/* CARD */
+.card-form {
+  margin-left: 10%;
+  width: 80%;
+  background: linear-gradient(135deg, $secondary-blue, $primary-navy);
+  box-shadow: 0px 0px 9px #9f9ea2;
+  border-radius: 10px;
+  padding: 30px;
+}
+
+/* TITLE */
+.card-form h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+/* SUB TEXT */
+.sub-text {
+  text-align: center;
+  color: #485f74;
+
+  margin-bottom: 30px;
+}
+
+/* =========================
+   FORM
+========================= */
+.login-form {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #cfcde6;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  background: white;
+  color: black;
+  font-size: 1rem;
+  outline: none;
+}
+
+// .form-group input:focus,
+// .form-group select:focus {
+//   box-shadow: 0 0 0 2px $primary-navy;
+// }
+
+.error {
+  color: #ff6b6b;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px; // space for eye icon
+}
+
+.eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 55%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: $primary-navy;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: $primary-navy;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.8;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-btn:hover {
+  opacity: 0.95;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .auth-image {
+    display: none;
+  }
+
+  .auth-form {
+    width: 100%;
+    padding: 40px;
+  }
+
+  .card-form {
+    margin-left: 0;
+    width: 100%;
+  }
+}

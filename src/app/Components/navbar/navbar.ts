@@ -1,18 +1,19 @@
 import { Component } from '@angular/core';
-import { DataService } from '../../apis/data-service';
-import { RouterLink } from '@angular/router';
+// import { DataService } from '../../apis/data-service';
+import { RouterLink, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink],
+  imports: [RouterLink, CommonModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
 export class Navbar {
-  name: string = '';
-  constructor(private dataService: DataService) {}
+  constructor(private router: Router) {}
 
-  ngOnInit() {
-    this.name = this.dataService.update();
+  logout() {
+    localStorage.removeItem('loginData');
+    this.router.navigate(['/']);
   }
 }

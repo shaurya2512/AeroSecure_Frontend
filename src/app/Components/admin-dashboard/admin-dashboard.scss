@@ -3,12 +3,12 @@
 body {
   margin: 0;
   padding: 0;
-
   letter-spacing: 0.01em;
 }
 
 .dashboard-main {
   padding: 44px 0 0 0;
+
   min-height: 100vh;
 }
 
@@ -79,7 +79,7 @@ body {
   cursor: pointer;
 }
 .module-card:hover {
-  transform: translateY(-4px) scale(1.015);
+  transform: translateY(-3px) scale(1.015);
   box-shadow: 0 40px 40px rgba(0, 0, 0, 0.18);
   // background: $cold;
   transition: 0.3s ease;
@@ -88,14 +88,17 @@ body {
   font-size: 1.3rem;
 
   font-weight: bolder;
-  margin-bottom: 18px;
+  // margin-bottom: px;
+}
+p {
+  margin-bottom: 60px;
 }
 .module-btn {
   background: $text-dark;
   border: none;
   color: #ffffff;
   border-radius: 6px;
-  padding: 9px 32px;
+  padding: 10px 36px;
   font-size: 1.2rem;
   font-weight: 600;
   cursor: pointer;
@@ -103,126 +106,5 @@ body {
 }
 .module-btn:hover {
   // background: $gradient;
-  padding: 10px 36px;
+  padding: 12px 42px;
 }
-
-.aircrafts-section {
-  margin: 40px auto 48px auto;
-  max-width: 950px;
-  padding: 0 32px;
-  text-align: center;
-}
-.dashboard-title {
-  font-size: 2.3rem;
-  font-weight: 800;
-  display: inline-block;
-  background: none;
-  padding: 0 0 8px 0;
-  border-radius: 0;
-  margin-bottom: 10px;
-  margin-top: 0;
-  letter-spacing: 1.1px;
-  box-shadow: none;
-}
-.dashboard-welcome {
-  font-size: 1.18rem;
-  font-weight: 600;
-  margin-top: 10px;
-  margin-bottom: 4px;
-  background: none;
-  padding: 0;
-}
-.dashboard-subtitle {
-  font-size: 1.09rem;
-  font-weight: 500;
-  background: none;
-  display: inline-block;
-  padding: 0;
-  border-radius: 0;
-  margin-bottom: 24px;
-}
-
-// .aircrafts-table th:first-child {
-//   border-top-left-radius: 10px;
-// }
-// .aircrafts-table th:last-child {
-//   border-top-right-radius: 10px;
-// }
-// .aircrafts-table td {
-//   color: #232323;
-//   background: #fff;
-//   font-weight: 500;
-//   border-bottom: 1px solid #d1d1d1;
-//   border-top: none;
-//   border-left: none;
-//   border-right: none;
-//   transition: 0.13s;
-// }
-
-// h3.aircrafts-title {
-//   font-size: 1.3rem;
-//   margin-top: 75px;
-// }
-// .aircrafts-table {
-//   width: 100%;
-//   border-collapse: separate;
-//   border-spacing: 0;
-//   background: transparent;
-//   margin-top: 20px;
-// }
-// .aircrafts-table th,
-// .aircrafts-table td {
-//   padding: 15px 12px;
-//   text-align: center;
-//   font-size: 1.05rem;
-// }
-// .aircrafts-table th {
-//   background: #232323;
-//   color: #fff;
-//   font-weight: 700;
-//   letter-spacing: 0.5px;
-//   border: none;
-//   border-top-left-radius: 10px;
-//   border-top-right-radius: 10px;
-// }
-
-// .aircrafts-table td {
-//   color: #232323;
-//   background: #fff;
-//   font-weight: 500;
-//   border-bottom: 1px solid #d1d1d1;
-//   border-top: none;
-//   border-left: 1px solid rgb(217, 217, 217);
-//   border-right: none;
-//   transition: 0.13s;
-// }
-
-// .aircrafts-table tr:hover td {
-//   background: #f4f4f6;
-// }
-// .status-active {
-//   background-color: rgb(0, 177, 0);
-//   color: white;
-//   font-weight: 400;
-//   border: 1px solid black;
-//   border-radius: 4px;
-//   padding: 3px;
-// }
-
-// .status-under-maintenance {
-//   background-color: rgb(191, 181, 0);
-//   color: white;
-//   font-weight: 400;
-//   border: 1px solid black;
-//   border-radius: 4px;
-//   padding: 3px;
-// }
-
-// .status-retired {
-//   background-color: rgb(221, 29, 0);
-//   color: white;
-//   font-weight: 400;
-//   border: 1px solid black;
-//   border-radius: 4px;
-//   padding: 3px;
-// }

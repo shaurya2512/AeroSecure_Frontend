@@ -1,10 +1,14 @@
 import { Routes } from '@angular/router';
 import { FleetManagement } from './Components/fleet-management/fleet-management';
+import { PageNotFound } from './Components/page-not-found/page-not-found';
 
 export const routes: Routes = [
   {
     path: '',
-    pathMatch: 'full',
+    loadComponent: () => import('./Components/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'admin',
     loadComponent: () =>
       import('./Components/admin-dashboard/admin-dashboard').then((m) => m.AdminDashboard),
   },
@@ -41,10 +45,13 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./Components/analysis-reports/analysis-reports').then((m) => m.AnalysisReports),
   },
-
   {
     path: 'fleet-mana/:aircraftId/:aircraftModel/:manufacturer/:aircraftType/:currentLocation/:status',
     loadComponent: () =>
       import('./Components/fleet-management/fleet-management').then((m) => m.FleetManagement),
+  },
+  {
+    path: '**',
+    component: PageNotFound,
   },
 ];
