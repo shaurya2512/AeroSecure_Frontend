@@ -1,8 +1,14 @@
 <nav class="navbar">
-  <div class="navbar-title" routerLink="/">
-    <span>AeroSecure</span>
+  <div class="nav-left">
+    <span class="brand" routerLink="/admin">AeroSecure</span>
   </div>
-  <div class="navbar-admin">
-    <div>Admin<br />{{ name }}</div>
+
+  <div class="nav-right">
+    <span class="role">Admin</span>
+
+    <button class="logout-btn" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Logout
+    </button>
   </div>
 </nav>

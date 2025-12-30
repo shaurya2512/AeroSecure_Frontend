@@ -5,7 +5,10 @@ import { PageNotFound } from './Components/page-not-found/page-not-found';
 export const routes: Routes = [
   {
     path: '',
-    pathMatch: 'full',
+    loadComponent: () => import('./Components/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'admin',
     loadComponent: () =>
       import('./Components/admin-dashboard/admin-dashboard').then((m) => m.AdminDashboard),
   },
@@ -42,7 +45,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./Components/analysis-reports/analysis-reports').then((m) => m.AnalysisReports),
   },
-
   {
     path: 'fleet-mana/:aircraftId/:aircraftModel/:manufacturer/:aircraftType/:currentLocation/:status',
     loadComponent: () =>

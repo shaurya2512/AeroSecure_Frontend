@@ -1,1 +1,120 @@
-<p>compliance-safetyaudits works!</p>
+<div class="first-card">
+  <h2>Audit List Page</h2>
+  <button (click)="showToggle()">+ Add Safety Audit</button>
+</div>
+
+<div class="second-card">
+  <p id="heading-air">
+    Aircraft: <span>{{ aircraftId }}</span>
+  </p>
+
+  <div class="inner-b">
+    <p>
+      Current Status: <span id="active-s">{{ isActive }}</span>
+    </p>
+    <p>Last Audit: {{ dateOfAudit }}</p>
+    <p>
+      Overall Compliance: <span id="compliant-s">{{ isCompliant }}</span>
+    </p>
+  </div>
+</div>
+
+<div class="third-card">
+  <div class="first">
+    <div class="left">TA</div>
+    <div class="right">
+      <p>Total Audits</p>
+      <p>{{ totalAudits }}</p>
+    </div>
+  </div>
+  <div class="second">
+    <div class="left">NC</div>
+    <div class="right">
+      <p>Non Compliant</p>
+      <p>{{ totalNc }}</p>
+    </div>
+  </div>
+  <div class="third">
+    <div class="left">CR</div>
+    <div class="right">
+      <p>Compliance Rate</p>
+      <p>{{ totalCr }}</p>
+    </div>
+    <div class="middle">
+      <h2>{{ compliancePercent }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="audit-page">
+  <div class="top-card">
+    <h2>Compliance Audits</h2>
+    <button (click)="showManuToggle()">+ Manu Audit</button>
+  </div>
+
+  <table class="audit-table">
+    <thead>
+      <tr>
+        <th class="col-date">Date</th>
+        <th class="col-status">Status</th>
+        <th class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of compli; let i = index">
+        <td>{{ data.date }}</td>
+        <td>{{ data.status }}</td>
+        <td class="remarks-cell">{{ data.remarks }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-backdrop" *ngIf="isHidden">
+  <div class="showAddSafetyAudit">
+    <h2>Add Safety Audit</h2>
+
+    <form (ngSubmit)="submitAudit()">
+      <label>Date</label>
+      <input type="date" name="date" [(ngModel)]="newAudit.date" />
+
+      <label>Status</label>
+      <select name="status" [(ngModel)]="newAudit.status">
+        <option>Compliant</option>
+        <option>Non_Compliant</option>
+      </select>
+
+      <label>Remarks</label>
+      <textarea rows="3" name="remarks" [(ngModel)]="newAudit.remarks"></textarea>
+      <div class="btn-row">
+        <button type="submit">Submit</button>
+        <button class="cancel" (click)="closePopup()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="modal-backdrop" *ngIf="isManuHidden">
+  <div class="showAddSafetyAudit">
+    <h2>Manual Audit</h2>
+
+    <p class="warning">⚠ Manual audits override automated logs</p>
+
+    <form (ngSubmit)="submitAudit()">
+      <label>Date</label>
+      <input type="date" name="date" [(ngModel)]="newAudit.date" required />
+
+      <label>Status</label>
+      <select name="status" [(ngModel)]="newAudit.status">
+        <option>Compliant</option>
+        <option>Non_Compliant</option>
+      </select>
+
+      <label>Remarks</label>
+      <textarea rows="3" name="remarks" [(ngModel)]="newAudit.remarks"></textarea>
+      <div class="btn-row">
+        <button type="submit">Submit</button>
+        <button class="cancel" (click)="closePopup()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

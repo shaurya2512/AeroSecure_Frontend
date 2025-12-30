@@ -1,90 +1,78 @@
 <body>
   <main class="dashboard-main">
     <div class="dashboard-header">
-      <!-- <h2 class="dashboard-title">AeroSecure Admin DashBoard</h2> -->
       <div class="dashboard-welcome">
         <h3>
           <b>{{ adminName }}</b>
         </h3>
       </div>
       <div class="dashboard-subtitle">
-        AeroSecure Aircraft Maintainance &amp; Compliance Management System <br />Lorem ipsum dolor
-        sit amet consectetur adipisicing elit. Deleniti quisquam suscipit debitis rem quidem, libero
-        ex eveniet culpa optio quasi eius alias fugiat molestias impedit nulla neque esse autem
-        porro, tempore sint perspiciatis repudiandae. Saepe similique nulla, voluptatibus reiciendis
-        inventore a qui necessitatibus maxime id voluptatem laborum mollitia ullam ex libero aut
-        voluptas incidunt esse debitis suscipit quas aliquid amet? Adipisci commodi ut dolore eius
-        velit enim error quas neque, libero, recusandae aut! Quae veniam consectetur ullam debitis.
-        Nostrum itaque rerum voluptates omnis odit voluptas dolores deleniti optio, ipsa et, iste
-        nesciunt aliquam labore ut temporibus ea alias a ipsam.
+        <div class="dashboard-subtitle">
+          AeroSecure Aircraft Maintenance & Compliance Management System <br />
+          AeroSecure is a centralized platform built to streamline aircraft registration,
+          maintenance scheduling, inventory management, safety audits, and regulatory compliance
+          processes. The system enables aviation teams to maintain accurate records, monitor
+          operational status, and ensure aircraft airworthiness across the entire fleet.
+
+          <br />
+
+          By integrating operational data, compliance requirements, and analytical insights into a
+          single system, AeroSecure supports informed decision making, reduces operational risks,
+          and improves overall efficiency.
+        </div>
       </div>
     </div>
-
     <section class="quick-access-section">
       <h3 class="quick-access-title">Quick Access Modules</h3>
-      <!-- <hr class="quick-access-underline" /> -->
+      <hr class="quick-access-underline" />
+
       <div class="modules-row">
         <div class="module-card">
           <div class="module-name">Aircraft Registration</div>
+          <p>
+            Manage aircraft registration records, ownership details, and operational status across
+            the fleet.
+          </p>
           <button class="module-btn" routerLink="/air-reg">Visit</button>
         </div>
+
         <div class="module-card">
           <div class="module-name">Maintainance Scheduling</div>
+          <p>
+            Schedule and monitor preventive and corrective maintenance activities to ensure aircraft
+            airworthiness.
+          </p>
           <button class="module-btn" routerLink="/maintenance-load">Visit</button>
         </div>
+
         <div class="module-card">
           <div class="module-name">Inventory Mangement</div>
+          <p>
+            Track spare parts, tools, and consumables to support efficient maintenance operations.
+          </p>
           <button class="module-btn" routerLink="/inventory-mana">Visit</button>
         </div>
       </div>
+
       <div class="modules-row">
         <div class="module-card">
-          <div class="module-name">Compliance &amp; Safety Audits</div>
+          <div class="module-name">Compliance & Safety Audits</div>
+          <p>
+            Monitor regulatory compliance, conduct safety audits, and manage corrective actions as
+            per aviation standards.
+          </p>
           <button class="module-btn" routerLink="/comp-safe">Visit</button>
         </div>
+
         <div class="module-card">
-          <div class="module-name">Analysis &amp; Reports</div>
+          <div class="module-name">Analysis & Reports</div>
+          <p>
+            Review operational insights, maintenance trends, and compliance reports to support
+            informed decision making.
+          </p>
           <button class="module-btn" routerLink="/anal-rep">Visit</button>
         </div>
       </div>
     </section>
-
-    <!-- <section class="aircrafts-section">
-      <h3 class="aircrafts-title">Recently Registered Aircrafts</h3>
-       <hr class="aircrafts-underline" /> -->
-    <!-- <div class="aircrafts-table-wrapper">
-        <table class="aircrafts-table">
-          <thead>
-            <tr>
-              <th>Aircraft Id</th>
-              <th>Aircraft Model</th>  -->
-    <!-- <th>Aircraft Name</th>
-              <th>Aircraft Location</th>
-              <th>Aircraft Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let ac of aircrafts">
-              <td>{{ ac.aircraftId }}</td>
-              <td>{{ ac.model }}</td>
-              <td>{{ ac.name }}</td>
-              <td>{{ ac.location }}</td>
-              <td>
-                <span
-                  [ngClass]="{
-                    'status-active': ac.status == 'active',
-                    'status-under-maintenance': ac.status === 'under_maintenance',
-                    'status-retired': ac.status === 'retired'
-                  }"
-                  class="status-badge"
-                >
-                  {{ ac.status.replace('_', ' ') | titlecase }}
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section> -->
   </main>
 </body>
