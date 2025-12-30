@@ -1,0 +1,16 @@
+<div class="heatmap-container">
+  <h3>Predictive Sensor Health</h3>
+
+  <div class="heatmap-grid">
+    <div
+      class="system-tile"
+      *ngFor="let system of systems"
+      [ngClass]="system.color"
+      (click)="onTileClick(system.status)"
+    >
+      <div class="system-name">{{ system.name }}</div>
+      <div class="system-status">{{ system.status | uppercase }}</div>
+    </div>
+    <button class="btn-heatmap-All" (click)="onTileClick('ALL')">Show All</button>
+  </div>
+</div>

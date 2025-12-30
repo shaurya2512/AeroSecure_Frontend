@@ -43,7 +43,7 @@ export const routes: Routes = [
   {
     path: 'anal-rep',
     loadComponent: () =>
-      import('./Components/analysis-reports/analysis-reports').then((m) => m.AnalysisReports),
+      import('./Components/analysisReports/all-analysis/all-analysis').then((m) => m.AllAnalysis),
   },
   {
     path: 'fleet-mana/:aircraftId',

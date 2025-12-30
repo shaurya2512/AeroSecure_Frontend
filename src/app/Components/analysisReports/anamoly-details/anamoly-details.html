@@ -1,0 +1,21 @@
+<div class="anomaly-container">
+  <h3>Active Anomaly</h3>
+
+  <ul class="anomaly-list">
+    <li
+      *ngFor="let anomaly of filteredAnomalies"
+      class="anomaly-item"
+      [ngClass]="anomaly.severity.toLowerCase"
+    >
+      <div class="anomaly-system">
+        {{ anomaly.system }}
+      </div>
+
+      <div class="anomaly-info">{{ anomaly.aircraft }} => {{ anomaly.description }}</div>
+
+      <span class="severity-tag">
+        {{ anomaly.severity }}
+      </span>
+    </li>
+  </ul>
+</div>

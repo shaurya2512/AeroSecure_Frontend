@@ -1,0 +1,60 @@
+.anomaly-container {
+  padding: 20px;
+  // background: rgba(15,23,52,0.8);
+  border-radius: 14px;
+  color: #e5e7eb;
+}
+
+.anomaly-container h3 {
+  margin-bottom: 15px;
+}
+
+.anomaly-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.anomaly-item {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 4px solid transparent;
+}
+
+.anomaly-item:hover {
+  box-shadow: 0 0 22px rgba(11, 10, 7, 0.55), 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.anomaly-system {
+  font-weight: 600;
+}
+.anomaly-info {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.anomaly-item.critical {
+  border-left-color: #ef4444;
+}
+.anomaly-item.warning {
+  border-left-color: #f5c542;
+}
+.anomaly-item.healthy {
+  border-left-color: #10b981;
+}
+
+.severity-tag {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.empty-state {
+  font-size: 14px;
+  opacity: 0.7;
+}
