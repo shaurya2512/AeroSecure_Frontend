@@ -1,0 +1,71 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h2>Spare Parts Inventory & Procurement Module</h2>
+  </div>
+  <!-- Feature Cards -->
+  <div class="features">
+    <div class="card">⚙️ Manage Inventory</div>
+    <div class="card">⚡ Automated Procurement</div>
+    <div class="card">🏭 Supplier Directory</div>
+  </div>
+  <!-- Inventory Table -->
+  <div class="section">
+    <h3>Spare Parts Inventory List</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Part ID</th>
+          <th>Name</th>
+          <th>Quantity</th>
+          <th>Status</th>
+          <th>Supplier</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let part of spareParts">
+          <td>{{ part.id }}</td>
+          <td>{{ part.name }}</td>
+          <td>{{ part.qty }}</td>
+          <td>
+            <span
+              [class.green]="part.status === 'In Stock'"
+              [class.orange]="part.status === 'Low Stock'"
+              [class.red]="part.status === 'Out Stock'"
+            >
+              {{ part.status }}
+            </span>
+          </td>
+          <td>{{ part.supplier }}</td>
+          <td>
+            <button class="btn">View</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- Bottom Section -->
+  <div class="bottom">
+    <!-- Workflow -->
+    <div class="workflow">
+      <h3>Procurement Workflow</h3>
+      <ul>
+        <li>Low Stock Alert</li>
+        <li>Create PO</li>
+        <li>Approval</li>
+        <li>Receive Parts</li>
+        <li class="restock">Restock</li>
+      </ul>
+    </div>
+    <!-- Add Form -->
+    <div class="form">
+      <h3>Add New Spare Part</h3>
+      <input type="text" placeholder="Part Name" />
+      <input type="number" placeholder="Initial Quantity" />
+      <input type="text" placeholder="Preferred Supplier" />
+      <input type="number" placeholder="Reorder Level" />
+      <button class="save">Save</button>
+    </div>
+  </div>
+</div>
