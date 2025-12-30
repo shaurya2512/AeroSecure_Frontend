@@ -22,8 +22,8 @@ export const routes: Routes = [
   {
     path: 'maintenance-load',
     loadComponent: () =>
-      import('./Components/maintenance-scheduling/maintenance-scheduling').then(
-        (m) => m.MaintenanceScheduling
+      import('./Components/maintenanceSchedulling/maintenance/maintenance').then(
+        (m) => m.Maintenance
       ),
   },
   {

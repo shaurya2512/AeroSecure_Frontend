@@ -1,0 +1,39 @@
+<div class="assign-task-container">
+  <h2>Assign Maintenance Task</h2>
+  <form #myform="ngForm">
+    <div class="form-group">
+      <label>Aircraft ID:</label>
+      <select name="aircraftId" id="" [(ngModel)]="inputCraftId" required>
+        <option *ngFor="let data of craftId" [value]="data.value" type="select">
+          {{ data.name }}
+        </option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Task Description:</label>
+      <select name="taskDescription" id="" [(ngModel)]="inputTaskDesc" required>
+        <option *ngFor="let data of taskDesc" [value]="data.name" type="select">
+          {{ data.name }}
+        </option>
+      </select>
+    </div>
+    <div class="form-group" [(ngModel)]="date">
+      <label>Schedule date:</label>
+      <input type="date" name="scheduleDate" required />
+    </div>
+    <div class="form-group">
+      <label>Assign Engineer:</label>
+      <select name="assignedEngineer" id="" [(ngModel)]="inputEngData" required>
+        <option *ngFor="let data of engData" [value]="data.value" type="select">
+          {{ data.name }}
+        </option>
+      </select>
+    </div>
+    <div class="form-action">
+      <button (click)="toggelState()" class="cancle-btn">Cancel</button>
+      <button class="primary" type="submit" [disabled]="myform.invalid" (click)="submit()">
+        Assign Task
+      </button>
+    </div>
+  </form>
+</div>
