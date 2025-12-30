@@ -29,8 +29,8 @@ export const routes: Routes = [
   {
     path: 'inventory-mana',
     loadComponent: () =>
-      import('./Components/inventory-management/inventory-management').then(
-        (m) => m.InventoryManagement
+      import('./Components/spare-inventory-component/spare-inventory-component').then(
+        (m) => m.SpareInventoryComponent
       ),
   },
   {
