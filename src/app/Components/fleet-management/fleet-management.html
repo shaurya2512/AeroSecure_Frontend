@@ -15,6 +15,7 @@
                 id="aircraftId"
                 name="aircraftId"
                 value="{{ aircraftDetails.aircraftId }}"
+                readonly
               />
             </div>
             <div class="form-group">
@@ -24,6 +25,7 @@
                 id="aircraftModel"
                 name="aircraftModel"
                 value="{{ aircraftDetails.aircraftModel }}"
+                readonly
               />
             </div>
           </div>
@@ -31,30 +33,48 @@
           <div class="form-row">
             <div class="form-group">
               <label>Aircraft Manufacturer</label>
-              <select
+              <!-- <select
                 name="manufacturer"
                 id="manufacturer"
                 value="{{ aircraftDetails.manufacturer }}"
+                readonly
               >
                 <option>Airbus</option>
                 <option>Boeing</option>
                 <option>ATR</option>
                 <option>Embraer</option>
                 <option>Bombardier</option>
-              </select>
+              </select> -->
+
+              <input
+                type="text"
+                name="manufacturer"
+                id="manufacturer"
+                value="{{ aircraftDetails.manufacturer }}"
+                readonly
+              />
             </div>
 
             <div class="form-group">
               <label for="aircraftType">Aircraft Type</label>
-              <select
+              <!-- <select
                 id="aircraftType"
                 name="aircraftType"
                 value="{{ aircraftDetails.aircraftType }}"
+          
               >
                 <option>Passenger</option>
                 <option>Cargo</option>
                 <option>Private/Business Jet</option>
-              </select>
+              </select> -->
+
+              <input
+                type="text"
+                name="aircraftType"
+                id="aircraftType"
+                value="{{ aircraftDetails.aircraftType }}"
+                readonly
+              />
             </div>
           </div>
 
@@ -66,18 +86,145 @@
                 id="currentLocation"
                 name="currentLocation"
                 value="{{ aircraftDetails.currentLocation }}"
+                readonly
               />
             </div>
 
             <div class="form-group">
               <label for="status" class="required">Status</label>
-              <select id="status" name="status" value="{{ aircraftDetails.status }}">
+              <!-- <select id="status" name="status" value="{{ aircraftDetails.status }}" readonly>
                 <option>ACTIVE</option>
                 <option>UNDER_MAINTENANCE</option>
                 <option>RETIRED</option>
-              </select>
+              </select> -->
+
+              <input
+                type="text"
+                name="status"
+                id="status"
+                value="{{ aircraftDetails.status }}"
+                readonly
+              />
             </div>
           </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="registrationDate">Registration Date</label>
+              <input
+                type="date"
+                id="registrationDate"
+                name="registrationDate"
+                value="{{ aircraftDetails.registrationDate }}"
+                readonly
+              />
+            </div>
+          </div>
+
+          <!-- ================= Maintenance Section ================= -->
+
+          <div class="maintenance-card">
+            <h3 class="section-title">Aircraft Condition & Maintenance Info</h3>
+
+            <div class="form-row">
+              <label>Status</label>
+
+              <select class="form-control" value="{{ aircraftDetails.status }}">
+                <option value="ACTIVE">ACTIVE</option>
+
+                <option value="UNDER_MAINTENANCE">UNDER_MAINTENANCE</option>
+
+                <option value="RETIRED">RETIRED</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label>Maintenance Required?</label>
+
+              <div class="radio-group">
+                <label>
+                  <input
+                    type="radio"
+                    name="maintenance"
+                    value="yes"
+                    [(ngModel)]="maintenanceRequired"
+                  />
+                  Yes
+                </label>
+
+                <label>
+                  <input
+                    type="radio"
+                    name="maintenance"
+                    value="no"
+                    [(ngModel)]="maintenanceRequired"
+                  />
+                  No
+                </label>
+              </div>
+            </div>
+
+            <div *ngIf="maintenanceRequired === 'yes'">
+              <div class="grid-2">
+                <div>
+                  <label>Issue Area</label>
+
+                  <select class="form-control">
+                    <option value="">Select issue</option>
+
+                    <option>Engine</option>
+
+                    <option>Landing Gear</option>
+
+                    <option>Avionics</option>
+                    <option>Hydraulics</option>
+
+                    <option>Electrical</option>
+
+                    <option>Cabin</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label>Severity Level</label>
+
+                  <select class="form-control">
+                    <option>LOW</option>
+
+                    <option>MEDIUM</option>
+                    <option>HIGH</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="remarks">Condition Remarks</label>
+
+                <textarea
+                  class="form-control textarea"
+                  placeholder="Describe the issue or condition..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div *ngIf="maintenanceRequired === 'no'">
+              <div class="form-row">
+                <label class="remarks">Inspection Details</label>
+                <textarea
+                  class="form-control textarea"
+                  placeholder="Enter inspection details..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="btn-wrapper">
+              <button type="button" class="btn-primary" (click)="onSubmit()">
+                {{ maintenanceRequired === 'yes' ? 'Send To Maintenance' : 'Submit' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="toast" *ngIf="showToast">Aircraft sent to maintenance!</div>
         </form>
       </div>
     </div>

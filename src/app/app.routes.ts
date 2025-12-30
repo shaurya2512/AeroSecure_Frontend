@@ -46,11 +46,14 @@ export const routes: Routes = [
       import('./Components/analysis-reports/analysis-reports').then((m) => m.AnalysisReports),
   },
   {
-    path: 'fleet-mana/:aircraftId/:aircraftModel/:manufacturer/:aircraftType/:currentLocation/:status',
+    path: 'fleet-mana/:aircraftId',
     loadComponent: () =>
       import('./Components/fleet-management/fleet-management').then((m) => m.FleetManagement),
   },
   {
+    path: 'eng-dash',
+    loadComponent: () =>
+      import('./Components/engineer-dashboard/engineer-dashboard').then((m) => m.EngineerDashboard),
     path: '**',
     component: PageNotFound,
   },
