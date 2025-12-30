@@ -1,0 +1,105 @@
+@use 'variables' as *;
+
+div.heading {
+  padding: 20px 0 0 0;
+  background: $bg-light;
+}
+div.heading > h1 {
+  color: #232323;
+  font-size: 1.8rem;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+  font-weight: 800;
+
+  padding: 20px 54px 20px 54px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  margin-top: -30px;
+  letter-spacing: 1.1px;
+  box-shadow: 0 7px 12px rgba(0, 0, 0, 0.07);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+div.heading div > h2 {
+  text-align: center;
+  color: #232323;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+}
+
+.searchDiv {
+  width: 300px;
+  margin-bottom: 12px;
+}
+
+.searchDiv .p-iconfield {
+  width: 100%;
+  position: relative;
+}
+
+.searchDiv input[pInputText] {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border-radius: 8px;
+  border: 1px solid grey;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.searchDiv input[pInputText]:focus {
+  box-shadow: 0 0 0 0.5px $navy-blue;
+}
+
+.searchDiv .p-inputicon {
+  color: #000000;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.searchDiv input[pInputText]:hover {
+  border-color: $navy-blue;
+}
+th {
+  white-space: nowrap;
+}
+
+div.buttons {
+  align-items: center;
+  text-align: center;
+}
+
+:host ::ng-deep .p-button.startbutton {
+  /* white-space: nowrap; */
+  background-color: rgba(0, 147, 0, 0.892);
+  border: none;
+  border-radius: 12px;
+  margin-right: 5px;
+}
+
+:host ::ng-deep .p-button.startbutton:hover {
+  /* white-space: nowrap; */
+  background-color: rgba(0, 82, 0, 0.782);
+  transition: 0.3ms ease-in;
+  border: none;
+  border-radius: 12px;
+}
+
+:host ::ng-deep .p-button.endbutton {
+  background-color: red;
+  border: none;
+  border-radius: 12px;
+  border: none;
+  border-radius: 12px;
+}
+
+:host ::ng-deep .p-button.endbutton:hover {
+  background-color: rgba(204, 1, 1, 0.932);
+  border: none;
+  border-radius: 12px;
+  transition: 0.3ms ease-in;
+}

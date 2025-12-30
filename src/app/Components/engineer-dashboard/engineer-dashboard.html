@@ -1,0 +1,80 @@
+<div class="heading">
+  <h1>Engineer Dashboard</h1>
+
+  <div>
+    <h2>Assigned Maintenance Tasks</h2>
+  </div>
+</div>
+
+<p-table
+  #dt
+  [value]="aircraftList"
+  showGridlines
+  stripedRows
+  [paginator]="true"
+  [rows]="5"
+  [globalFilterFields]="['aircraftId']"
+>
+  <ng-template pTemplate="header">
+    <!-- <p-column-filter
+        type="text"
+        field="aircraftId"
+        placeholder="Enter AircraftId to search"
+        filterOn="input"
+      ></p-column-filter> -->
+    <div class="searchDiv">
+      <p-iconfield iconPosition="left">
+        <p-inputicon>
+          <i class="pi pi-search"> </i>
+        </p-inputicon>
+        <input
+          pInputText
+          type="text"
+          (input)="dt.filterGlobal($event.target.value, 'contains')"
+          placeholder="Search by AircraftId"
+        />
+      </p-iconfield>
+    </div>
+    <tr>
+      <th>Aircraft Id</th>
+      <th>Aircraft Type</th>
+      <th>Manufacturer</th>
+
+      <th>Scheduled Date</th>
+      <th>Maintenance Status</th>
+      <th>Assigned Engineer</th>
+      <th>Maintenance Action</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-aircraft>
+    <tr>
+      <td>{{ aircraft.aircraftId }}</td>
+      <td>{{ aircraft.aircraftType }}</td>
+      <td>{{ aircraft.manufacturer }}</td>
+      <td>{{ aircraft.scheduledDate }}</td>
+      <td>{{ aircraft.maintenanceStatus }}</td>
+      <td>{{ aircraft.engineer }}</td>
+
+      <td>
+        <div class="buttons">
+          <p-button
+            styleClass="startbutton"
+            (click)="startMaintenance(aircraft)"
+            [disabled]="aircraft.maintenanceStatus !== 'PENDING'"
+          >
+            Start
+          </p-button>
+
+          <p-button
+            styleClass="endbutton"
+            (click)="completeMaintenance(aircraft)"
+            [disabled]="aircraft.maintenanceStatus !== 'IN-PROGRESS'"
+          >
+            End
+          </p-button>
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

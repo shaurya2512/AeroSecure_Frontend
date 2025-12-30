@@ -82,3 +82,169 @@
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
+
+/* ===============================
+   Aircraft Condition & Maintenance
+================================ */
+
+.maintenance-card {
+  margin-top: 30px;
+  padding: 26px 28px;
+  // background: #f7f8fa;
+  background: $navy-blue;
+  border-radius: 14px;
+  border: 1px solid #dcdcec;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+/* Section heading */
+.maintenance-card .section-title {
+  font-size: 1.4rem;
+  font-weight: 750;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+  // color: #2b2b2b;
+  color: white;
+  margin-bottom: 46px;
+  // text-align: center;
+}
+
+/* Common row spacing */
+.maintenance-card .form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 32px;
+}
+
+/* Labels */
+.maintenance-card label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  // color: black;
+  color: white;
+  margin-bottom: 16px;
+}
+
+/* Inputs / selects / textarea */
+.maintenance-card .form-control {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 0.95rem;
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+  background: #ffffff;
+  border: 1.4px solid #d9d9d9;
+  border-radius: 8px;
+  // color: black;
+  color: white;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.maintenance-card .form-control:focus {
+  border-color: #4b78c2;
+  box-shadow: 0 0 0 2px rgba(75, 120, 194, 0.15);
+}
+
+/* Two-column layout */
+.maintenance-card .grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 24px;
+  margin-bottom: 24px;
+}
+
+/* Radio buttons */
+.maintenance-card .radio-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 10px;
+}
+
+.maintenance-card .radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  // color: #333;
+  color: white;
+  margin-top: -10px;
+}
+
+.maintenance-card .radio-group input[type='radio'] {
+  accent-color: #2f5f9d;
+  cursor: pointer;
+}
+
+/* Textarea */
+
+.maintenance-card .remarks {
+  margin-top: 20px;
+}
+.maintenance-card .textarea {
+  min-height: 90px;
+  resize: none;
+  margin-top: 10px;
+  color: black;
+}
+
+/* Button wrapper */
+.maintenance-card .btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+/* Send button */
+.maintenance-card .btn-primary {
+  background: linear-gradient(135deg, #547fab, #2b5993);
+  color: #ffffff;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.maintenance-card .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgb(0, 0, 0);
+  opacity: 0.95;
+}
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #078e5c;
+  color: white;
+  padding: 12px 24px;
+  border: 1px solid $secondary-blue;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 1000;
+  box-shadow: 0 4px 12px $navy-blue;
+  animation: fadeInOut 2s forwards;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0;
+  }
+}

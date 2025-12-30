@@ -40,8 +40,8 @@ h2.dashboard-title {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 24px 20px 60px;
-  background: $border-light;
+  padding: 60px 60px;
+  background: $navy-blue;
 }
 
 .registration-card {
@@ -49,7 +49,7 @@ h2.dashboard-title {
   max-width: 960px;
   background: $bg-light;
   border-radius: 12px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  box-shadow: 0px 12px 22px black;
   border: 1px solid #e5e5e5;
   padding: 28px 28px 32px;
 }
@@ -127,6 +127,23 @@ h2.dashboard-title {
 
 /*Register Aircraft Button */
 
+//Toast Message Css
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #078e5c;
+  color: white;
+  padding: 12px 24px;
+  border: 1px solid $secondary-blue;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 1000;
+  box-shadow: 0 4px 12px $navy-blue;
+  animation: fadeInOut 2s forwards;
+}
+
 .register-btn {
   display: inline-block;
   padding: 11px 18px;
@@ -169,12 +186,12 @@ h2.dashboard-title {
 .aircrafts-table tbody tr:hover {
   background-color: #aaaaaa;
 }
-.aircrafts-table th:first-child {
-  border-top-left-radius: 10px;
-}
-.aircrafts-table th:last-child {
-  border-top-right-radius: 10px;
-}
+// .aircrafts-table th:first-child {
+//   border-top-left-radius: 10px;
+// }
+// .aircrafts-table th:last-child {
+//   border-top-right-radius: 10px;
+// }
 .aircrafts-table td {
   color: #232323;
   font-weight: 500;
@@ -183,6 +200,7 @@ h2.dashboard-title {
   // border-left: none;
   // border-right: none;
   border: 0.1px solid $gradient;
+
   transition: 0.13s;
 }
 
@@ -199,8 +217,7 @@ h3.aircrafts-title {
 }
 .aircrafts-table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
 
   font-family: 'Inter', Arial, sans-serif;
   margin-top: 20px;
@@ -216,36 +233,39 @@ h3.aircrafts-title {
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.5px;
-  border: none;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  border: 1px solid $gradient;
+  // border-top-left-radius: 10px;
+  // border-top-right-radius: 10px;
 }
 
 .status-active {
   background-color: rgb(0, 177, 0);
   color: white;
-  font-weight: 400;
-  border: 1px solid black;
+  font-weight: 500;
+  border: 1.4px solid black;
   border-radius: 4px;
   padding: 3px;
+  white-space: nowrap;
 }
 
 .status-under-maintenance {
   background-color: rgb(212, 202, 0);
   color: white;
   font-weight: 500;
-  border: 1px solid black;
+  border: 1.4px solid black;
   border-radius: 4px;
   padding: 3px;
+  white-space: nowrap;
 }
 
 .status-retired {
   background-color: rgb(221, 29, 0);
   color: white;
-  font-weight: 400;
-  border: 1px solid black;
+  font-weight: 500;
+  border: 1.4px solid black;
   border-radius: 4px;
   padding: 3px;
+  white-space: nowrap;
 }
 
 .manage-btn {
@@ -273,4 +293,24 @@ h3.aircrafts-title {
 
 .text-required > span {
   color: red;
+}
+
+/*All Animation Part Belongs Here*/
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0;
+  }
 }
