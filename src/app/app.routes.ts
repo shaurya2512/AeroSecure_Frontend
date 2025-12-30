@@ -54,6 +54,8 @@ export const routes: Routes = [
     path: 'eng-dash',
     loadComponent: () =>
       import('./Components/engineer-dashboard/engineer-dashboard').then((m) => m.EngineerDashboard),
+  },
+  {
     path: '**',
     component: PageNotFound,
   },

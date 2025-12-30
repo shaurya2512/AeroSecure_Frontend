@@ -8,7 +8,7 @@ import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 @Component({
   selector: 'app-engineer-dashboard',
-  imports: [CommonModule, FormsModule, InputIcon, TableModule, IconField, Button, ButtonIcon],
+  imports: [CommonModule, FormsModule, InputIcon, TableModule, IconField, Button],
   templateUrl: './engineer-dashboard.html',
   styleUrl: './engineer-dashboard.scss',
 })

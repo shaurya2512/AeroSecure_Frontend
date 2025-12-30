@@ -152,13 +152,26 @@
   margin-bottom: 24px;
 }
 
-/* Radio buttons */
-.maintenance-card .radio-group {
+.maintenance-card .form-row .radio-group {
+  // border: 1px solid black;
+  padding: 8px 0px;
   display: flex;
   align-items: center;
   gap: 28px;
-  margin-top: 10px;
 }
+
+/* Radio buttons */
+// .maintenance-card .radio-group {
+//   display: flex;
+//   align-items: center;
+//   gap: 28px;
+//   // margin-top: 10px;
+//   // margin-top: -10px;
+
+//   .radio-1 {
+//     margin-top: 5px;
+//   }
+// }
 
 .maintenance-card .radio-group label {
   display: flex;
