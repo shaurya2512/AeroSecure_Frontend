@@ -32,6 +32,8 @@
     "@primeuix/themes": "^2.0.2",
     "primeicons": "^7.0.0",
     "primeng": "^21.0.2",
+    "@fortawesome/angular-fontawesome": "^4.0.0",
+    "@fortawesome/free-solid-svg-icons": "^7.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
