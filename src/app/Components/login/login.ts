@@ -68,19 +68,11 @@ export class Login implements OnInit, OnDestroy {
         break;
 
       case 'Manager':
-        this.router.navigate([
-          '/fleet-mana',
-          'A320',
-          'A320',
-          'Airbus',
-          'Passenger',
-          'Delhi',
-          'Active',
-        ]);
+        this.router.navigate(['/admin']);
         break;
 
       case 'Engineer':
-        this.router.navigate(['/maintenance-load']);
+        this.router.navigate(['/eng-dash']);
         break;
 
       default:
