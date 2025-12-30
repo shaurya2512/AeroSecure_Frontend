@@ -1,0 +1,60 @@
+.assign-task-container {
+  width: 500px;
+  margin: 20px auto;
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+  z-index: 25px;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+.form-group select,
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.form-action {
+  text-align: right;
+}
+button {
+  padding: 8px 16px;
+  margin-left: 10px;
+  border-radius: 5px;
+  border: 1px groove;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  z-index: 15px;
+}
+.primary {
+  background-color: rgb(84, 125, 169);
+  color: white;
+  border: 1px groove;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.cancle-btn {
+  background-color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cancle-btn:hover {
+  border: 1px groove;
+  background-color: rgb(95, 99, 103);
+  color: white;
+  box-shadow: 0px 0px 8px rgba(2, 4, 23, 0.5);
+}
+
+button.primary:hover {
+  background-color: rgb(110, 163, 187);
+  color: black;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  border: 1px groove rgb(84, 125, 169);
+}
