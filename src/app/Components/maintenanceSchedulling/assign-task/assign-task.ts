@@ -19,6 +19,8 @@ export class AssignTask implements OnInit {
   inputCraftId: any = [];
   inputEngData: any = [];
   inputTaskDesc: any = [];
+  primary = 'primary';
+
   toggelState() {
     this.engineerData.toggleState();
   }

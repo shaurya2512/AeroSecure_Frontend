@@ -31,7 +31,14 @@
     </div>
     <div class="form-action">
       <button (click)="toggelState()" class="cancle-btn" type="button">Cancel</button>
-      <button class="primary" type="submit" [disabled]="!myform.valid">Assign Task</button>
+      <button
+        [ngClass]="{primary,'disabled':!myform.valid}"
+        type="submit"
+        [disabled]="!myform.valid"
+        (click)="toggelState()"
+      >
+        Assign Task
+      </button>
     </div>
   </form>
 </div>
