@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AnalysisReports } from './analysis-reports';
+import { KpiCards } from './kpi-cards';
 
-describe('AnalysisReports', () => {
-  let component: AnalysisReports;
-  let fixture: ComponentFixture<AnalysisReports>;
+describe('KpiCards', () => {
+  let component: KpiCards;
+  let fixture: ComponentFixture<KpiCards>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AnalysisReports]
+      imports: [KpiCards]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AnalysisReports);
+    fixture = TestBed.createComponent(KpiCards);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

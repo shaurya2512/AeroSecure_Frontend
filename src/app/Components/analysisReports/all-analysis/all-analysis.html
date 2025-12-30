@@ -1,0 +1,13 @@
+<div class="container">
+  <app-kpi-cards></app-kpi-cards>
+
+  <div class="divider"></div>
+
+  <div class="analytics-container">
+    <app-sensor-heatmap (selectedStatus)="onStatusChange($event)"></app-sensor-heatmap>
+    <div class="separator"></div>
+    <app-anamoly-details class="anomaly" [selectedStatus]="currentStatus"></app-anamoly-details>
+  </div>
+
+  <div class="main-content"></div>
+</div>
