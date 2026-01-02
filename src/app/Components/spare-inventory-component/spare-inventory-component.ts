@@ -4,7 +4,7 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-spare-inventory-component',
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule],
   templateUrl: './spare-inventory-component.html',
   styleUrl: './spare-inventory-component.scss',
 })
