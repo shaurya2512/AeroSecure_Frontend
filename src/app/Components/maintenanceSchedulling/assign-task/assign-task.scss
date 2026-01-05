@@ -24,6 +24,8 @@
 
 .form-action {
   text-align: right;
+  padding: 15px 0px;
+  padding-right: 5px;
 }
 button {
   padding: 8px 16px;
@@ -57,4 +59,7 @@ button.primary:hover {
   color: black;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
   border: 1px groove rgb(84, 125, 169);
+}
+.disabled {
+  display: none;
 }

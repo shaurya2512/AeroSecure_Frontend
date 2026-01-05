@@ -15,13 +15,14 @@ export class AssignTask implements OnInit {
   engData: any = [];
   taskDesc: any = [];
   date: any;
-  status = false;
 
   inputCraftId: any = [];
   inputEngData: any = [];
   inputTaskDesc: any = [];
+  primary = 'primary';
+
   toggelState() {
-    this.engineerData.toggleState;
+    this.engineerData.toggleState();
   }
   ngOnInit() {
     this.engData = this.engineerData.engineerData();
@@ -31,7 +32,9 @@ export class AssignTask implements OnInit {
 
   submit() {
     alert('successfully added!');
-
-    this.status = true;
+    this.inputEngData = [];
+    this.inputTaskDesc = [];
+    this.inputCraftId = [];
+    this.date = [];
   }
 }
