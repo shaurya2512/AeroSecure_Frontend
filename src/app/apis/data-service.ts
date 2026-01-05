@@ -60,6 +60,10 @@ export class DataService {
     return this.craftdetail;
   }
 
+  pushCraftDetail(data: any) {
+    this.craftdetail.unshift(data);
+  }
+
   //craft id part
   craftId = [
     { name: 'A302-101', value: 101 },

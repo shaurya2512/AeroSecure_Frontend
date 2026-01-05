@@ -17,6 +17,7 @@ body {
   display: flex;
   gap: 15px;
   margin: 20px 0;
+  padding: 10px 15px;
 }
 .card {
   flex: 1;
@@ -25,6 +26,10 @@ body {
   border-radius: 6px;
   text-align: center;
   font-weight: bold;
+  box-shadow: 4px 4px 6px rgb(145, 137, 137);
+}
+.card:hover {
+  background-color: #e5e5e5;
 }
 /* Section */
 .section {

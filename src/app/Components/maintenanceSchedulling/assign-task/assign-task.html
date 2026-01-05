@@ -4,7 +4,7 @@
     <div class="form-group">
       <label>Aircraft ID:</label>
       <select name="aircraftId" id="" [(ngModel)]="inputCraftId" required>
-        <option *ngFor="let data of craftId" [value]="data.value" type="select">
+        <option *ngFor="let data of craftId" [value]="data.name" type="select">
           {{ data.name }}
         </option>
       </select>

@@ -16,10 +16,17 @@ export class AssignTask implements OnInit {
   taskDesc: any = [];
   date: any;
 
-  inputCraftId: any = [];
-  inputEngData: any = [];
-  inputTaskDesc: any = [];
+  inputCraftId: string = '';
+  inputEngData: string = '';
+  inputTaskDesc: string = '';
   primary = 'primary';
+
+  registerSchedule = {
+    id: '',
+    taskDecprition: '',
+    scheduleDate: '',
+    status: 'planned',
+  };
 
   toggelState() {
     this.engineerData.toggleState();
@@ -30,11 +37,20 @@ export class AssignTask implements OnInit {
     this.taskDesc = this.engineerData.taskDesc();
   }
 
+  pushRegisterSchedule() {
+    this.registerSchedule.id = this.inputCraftId;
+    this.registerSchedule.taskDecprition = this.inputTaskDesc;
+    this.registerSchedule.scheduleDate = this.date;
+  }
+
   submit() {
-    alert('successfully added!');
-    this.inputEngData = [];
-    this.inputTaskDesc = [];
-    this.inputCraftId = [];
-    this.date = [];
+    // alert('successfully added!');
+    this.pushRegisterSchedule();
+    this.engineerData.pushCraftDetail(this.registerSchedule);
+    this.inputEngData = '';
+    this.inputTaskDesc = '';
+    this.inputCraftId = '';
+    this.date = '';
+    // console.log(this.engineerData.craftdetail);
   }
 }
