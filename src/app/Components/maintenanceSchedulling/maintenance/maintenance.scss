@@ -2,7 +2,13 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  height: 90vh;
+  height: 100vh;
+  margin-bottom: 25px;
+}
+
+.table-heading {
+  padding: 5px;
+  font-weight: bold;
 }
 
 .table-container {
