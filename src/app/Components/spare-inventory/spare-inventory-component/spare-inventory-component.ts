@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLinkWithHref, RouterLink } from '@angular/router';
+import { AutomatedProcurement } from '../automated-procurement/automated-procurement';
 
 @Component({
   selector: 'app-spare-inventory-component',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterOutlet, RouterLink],
   templateUrl: './spare-inventory-component.html',
   styleUrl: './spare-inventory-component.scss',
 })

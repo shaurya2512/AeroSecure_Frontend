@@ -5,10 +5,16 @@
   </div>
   <!-- Feature Cards -->
   <div class="features">
-    <button class="card">⚙️ Manage Inventory</button>
-    <button class="card">⚡ Automated Procurement</button>
-    <button class="card">🏭 Supplier Directory</button>
+    <button class="card" routerLink="/manage-inventory">⚙️ Manage Inventory</button>
+    <button class="card" routerLink="/automated-procurement">⚡ Automated Procurement</button>
+    <button class="card" routerLink="/supplier-directior">🏭 Supplier Directory</button>
   </div>
+  <!-- routing part show -->
+  <div class="section">
+    <h3>routing section</h3>
+    <router-outlet></router-outlet>
+  </div>
+
   <!-- Inventory Table -->
   <div class="section">
     <h3>Spare Parts Inventory List</h3>

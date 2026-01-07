@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './auth-guard';
 import { PageNotFound } from './Components/page-not-found/page-not-found';
+import { ManageInventory } from './Components/spare-inventory/manage-inventory/manage-inventory';
 
 export const routes: Routes = [
   {
@@ -36,8 +37,30 @@ export const routes: Routes = [
     canActivate: [authGuard],
 
     loadComponent: () =>
-      import('./Components/spare-inventory-component/spare-inventory-component').then(
-        (m) => m.SpareInventoryComponent
+      import(
+        './Components/spare-inventory/spare-inventory-component/spare-inventory-component'
+      ).then((m) => m.SpareInventoryComponent),
+  },
+  {
+    path: 'automated-procurement',
+    loadComponent: () =>
+      import('./Components/spare-inventory/automated-procurement/automated-procurement').then(
+        (m) => m.AutomatedProcurement
+      ),
+  },
+  {
+    path: 'manage-inventory',
+    component: ManageInventory,
+    // loadComponent: () =>
+    //   import('./Components/spare-inventory/manage-inventory/manage-inventory').then(
+    //     (m) => m.ManageInventory
+    //   ),
+  },
+  {
+    path: 'supplier-directior',
+    loadComponent: () =>
+      import('./Components/spare-inventory/supplier-directory/supplier-directory').then(
+        (m) => m.SupplierDirectory
       ),
   },
   {
