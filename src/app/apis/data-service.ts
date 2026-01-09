@@ -38,7 +38,7 @@ export class DataService {
     {
       id: 'A302-104',
       taskDecprition: 'Landing Gear',
-      scheduleDate: '16 dec 2025',
+      scheduleDate: 'dec 16 2025',
       status: 'completed',
     },
     { id: 'A320-105', taskDecprition: 'Systems', scheduleDate: 'mar 22 2026', status: 'planned' },
