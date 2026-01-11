@@ -1,0 +1,82 @@
+<div class="main-container">
+  <app-maintenance-header></app-maintenance-header>
+  <div class="table-container">
+    <h3 class="table-heading">New Task</h3>
+    <table class="maintenance-table">
+      <thead class="table-head">
+        <tr>
+          <th>Aircraft ID</th>
+          <th>Task Description</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>No Data</td>
+          <td>No Data</td>
+          <td>No Data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-container">
+    <h3 class="table-heading">Maintenance Schedule</h3>
+    <table class="maintenance-table">
+      <thead class="table-head">
+        <tr>
+          <th>Aircraft ID</th>
+          <th>Task Description</th>
+          <th>Scheduled Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of scheduleDeatil">
+          <td>{{ data.id }}</td>
+          <td>{{ data.taskDecprition }}</td>
+          <td>{{ data.scheduleDate }}</td>
+          <td
+            [ngClass]="{
+              'status-active': data.status === 'In-progress',
+              'status-pending': data.status === 'planned',
+              'status-completed': data.status === 'completed'
+            }"
+          >
+            {{ data.status }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-container">
+    <h3 class="table-heading">Inventory</h3>
+    <table class="maintenance-table">
+      <thead class="table-head">
+        <tr>
+          <th>Aircraft ID</th>
+          <th>Task Description</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>No Data</td>
+          <td>No Data</td>
+          <td>No Data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div
+    [ngClass]="{
+        
+        'toggle-state-false':toggleState()===false,
+        'toggle-state-true':toggleState()===true,
+  }"
+  >
+    <div class="opacity-div"></div>
+    <div class="assign-task-div">
+      <app-assign-task></app-assign-task>
+    </div>
+  </div>
+</div>

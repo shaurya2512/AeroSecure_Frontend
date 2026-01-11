@@ -1,0 +1,76 @@
+.main-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 30px;
+  padding: 10px;
+  justify-content: center;
+  justify-content: space-between;
+  background-color: white;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  z-index: 20px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  //   padding: 5px;
+}
+.lvl {
+  margin-left: 5px;
+  font-weight: bold;
+}
+
+.filter select {
+  height: 25px;
+  width: 100px;
+  margin-left: 15px;
+  text-align: center;
+  border-radius: 5px;
+  background-color: rgba(128, 128, 128, 0.2);
+}
+
+.task-btn-side {
+  margin-right: 15px;
+}
+
+.search {
+  margin-left: 15px;
+  width: 80px;
+  height: 25px;
+  text-align: center;
+  font-weight: 520;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  background-color: rgb(132, 190, 219);
+  border: 1px;
+  border-radius: 5px;
+  z-index: 5px;
+  box-shadow: 0px 3px 8px rgba(32, 30, 30, 0.5);
+}
+.search:hover {
+  background-color: rgb(95, 157, 189);
+  box-shadow: 0px 0px 8px rgba(2, 4, 23, 0.5);
+  border-style: groove;
+}
+
+.assign-btn {
+  height: 30px;
+  width: 100px;
+  font-weight: 600;
+  background-color: rgb(132, 190, 219);
+  border: 1px;
+  border-radius: 5px;
+  z-index: 5px;
+  box-shadow: 4px 4px 4px rgba(128, 128, 128, 0.4);
+}
+.assign-btn:hover {
+  background-color: rgb(116, 171, 198);
+  font-size: 15px;
+  font-weight: 100;
+  border: 1px groove;
+  box-shadow: 0px 0px 8px rgba(2, 4, 23, 0.5);
+}

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InventoryManagement } from './inventory-management';
+import { Maintenance } from './maintenance';
 
-describe('InventoryManagement', () => {
-  let component: InventoryManagement;
-  let fixture: ComponentFixture<InventoryManagement>;
+describe('Maintenance', () => {
+  let component: Maintenance;
+  let fixture: ComponentFixture<Maintenance>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InventoryManagement]
+      imports: [Maintenance]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(InventoryManagement);
+    fixture = TestBed.createComponent(Maintenance);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

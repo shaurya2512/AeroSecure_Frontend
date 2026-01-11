@@ -60,7 +60,7 @@ export class Login implements OnInit, OnDestroy {
 
     const payload = { ...this.loginObj };
 
-    localStorage.setItem('loginData', JSON.stringify(payload));
+    localStorage.setItem('token', JSON.stringify(payload));
 
     switch (payload.loginType) {
       case 'Admin':
@@ -68,19 +68,11 @@ export class Login implements OnInit, OnDestroy {
         break;
 
       case 'Manager':
-        this.router.navigate([
-          '/fleet-mana',
-          'A320',
-          'A320',
-          'Airbus',
-          'Passenger',
-          'Delhi',
-          'Active',
-        ]);
+        this.router.navigate(['/maintenance-load']);
         break;
 
       case 'Engineer':
-        this.router.navigate(['/maintenance-load']);
+        this.router.navigate(['/eng-dash']);
         break;
 
       default:

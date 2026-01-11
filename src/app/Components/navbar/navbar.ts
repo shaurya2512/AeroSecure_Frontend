@@ -13,7 +13,7 @@ export class Navbar {
   constructor(private router: Router) {}
 
   logout() {
-    localStorage.removeItem('loginData');
-    this.router.navigate(['/']);
+    localStorage.removeItem('token');
+    this.router.navigate(['']);
   }
 }
