@@ -74,7 +74,6 @@ export const routes: Routes = [
   },
   {
     path: 'analysis-reports',
-    path: 'anal-rep',
     canActivate: [authGuard],
 
     loadComponent: () =>
