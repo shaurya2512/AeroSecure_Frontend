@@ -1,8 +1,8 @@
 .anomaly-container {
   padding: 20px;
-  // background: rgba(15,23,52,0.8);
+  background: rgba(123, 146, 230, 0.8);
   border-radius: 14px;
-  color: #e5e7eb;
+  color: #000;
 }
 
 .anomaly-container h3 {
@@ -22,12 +22,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(255, 255, 255, 0.04);
+  // background: rgba(255, 255, 255, 0.04);
   border-left: 4px solid transparent;
 }
 
 .anomaly-item:hover {
-  box-shadow: 0 0 22px rgba(11, 10, 7, 0.55), 0 6px 14px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 22px rgba(0, 12, 232, 0.55),
+  //  0 6px 14px rgba(0, 0, 0, 0.5);
 }
 
 .anomaly-system {
