@@ -41,7 +41,7 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'anal-rep',
+    path: 'analysis-reports',
     loadComponent: () =>
       import('./Components/analysisReports/all-analysis/all-analysis').then((m) => m.AllAnalysis),
   },
