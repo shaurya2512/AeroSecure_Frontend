@@ -73,15 +73,26 @@ export class AircraftRegistration {
       status: 'ACTIVE',
     };
 
-    this.dataService.addAircraft(aricraftData);
+    this.dataService.addAircraft(aricraftData).subscribe({
+      next:(res)=>{
+        console.log("Saved to SQL :",res);
+        this.showToast=true;
+        this.AircraftsRegistered.reset();
+        setTimeout(()=>(this.showToast=false),2000);
+      },
+      error:(err)=> console.error("Database error:",err)
+    });
 
     this.recentlyRegistered = this.dataService.getAircrafts();
 
-    this.AircraftsRegistered.reset();
-    this.showToast = true;
-    setTimeout(() => {
-      this.showToast = false;
-    }, 2000);
+
+    //code before the spring backend
+    
+    // this.AircraftsRegistered.reset();
+    // this.showToast = true;
+    // setTimeout(() => {
+    //   this.showToast = false;
+    // }, 2000);
   }
 
   resetForm() {
