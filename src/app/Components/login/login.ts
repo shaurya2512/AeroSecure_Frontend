@@ -49,34 +49,56 @@ export class Login implements OnInit, OnDestroy {
     return `linear-gradient(rgba(30,27,53,.55), rgba(30,27,53,.55)), url(${img})`;
   }
 
-  loginObj = { emailId: '', password: '', loginType: '' };
+  loginObj = { emailId: '', password: '' };
   router = inject(Router);
   http = inject(HttpClient);
 
   showPassword = false;
 
+  // Keep your imports and existing properties (images, index, loginObj, etc.) exactly as they are.
+
   updateValue(form: NgForm) {
     if (form.invalid) return;
 
-    const payload = { ...this.loginObj };
+    const loginRequest = {
+      username: this.loginObj.emailId,
+      password: this.loginObj.password,
+    };
 
-    localStorage.setItem('token', JSON.stringify(payload));
+    this.http.post<any>('http://localhost:9090/auth/login', loginRequest).subscribe({
+      next: (response: any) => {
+        // Response is now: { jwt: "...", userId: "...", role: "Admin" }
 
-    switch (payload.loginType) {
-      case 'Admin':
-        this.router.navigate(['/admin']);
-        break;
+        if (response && response.jwt) {
+          localStorage.setItem('token', response.jwt);
 
-      case 'Manager':
-        this.router.navigate(['/maintenance-load']);
-        break;
+          // SECURITY FIX: We switch based on the BACKEND response, not the frontend dropdown
+          // सुरक्षा सुधार: हम अब बैकएंड से आए रोल को चेक करेंगे, यूजर के सिलेक्शन को नहीं
+          const userRole = response.role;
 
-      case 'Engineer':
-        this.router.navigate(['/eng-dash']);
-        break;
+          switch (userRole) {
+            case 'Admin':
+              this.router.navigate(['/admin']);
+              break;
 
-      default:
-        console.error('Invalid role selected');
-    }
+            case 'Manager':
+              this.router.navigate(['/maintenance-load']);
+              break;
+
+            case 'Engineer':
+              this.router.navigate(['/eng-dash']);
+              break;
+
+            default:
+              console.error('Unknown role received from backend:', userRole);
+              alert('Login successful, but you have no assigned role.');
+          }
+        }
+      },
+      error: (error) => {
+        console.error('Login Failed', error);
+        alert('Invalid Credentials');
+      },
+    });
   }
 }
