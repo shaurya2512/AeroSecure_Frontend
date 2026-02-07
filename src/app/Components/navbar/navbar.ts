@@ -14,6 +14,7 @@ export class Navbar {
 
   logout() {
     localStorage.removeItem('token');
+    localStorage.removeItem('token');
     this.router.navigate(['']);
   }
 }

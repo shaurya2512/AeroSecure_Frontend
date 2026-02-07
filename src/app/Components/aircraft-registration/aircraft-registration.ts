@@ -64,30 +64,29 @@ export class AircraftRegistration {
       status: 'ACTIVE',
     };
 
-    // Remove ID if it's empty so Backend generates a new one
-    if (!aircraftData.aircraftId) {
-      delete aircraftData.aircraftId;
-    }
-
-    const url = 'http://localhost:9090/api/aircrafts';
-
-    this.http.post(url, aircraftData).subscribe(
-      (response) => {
-        alert('Data Saved in MySQL!');
-
-        // 4. Call GET only AFTER POST is successful
-        this.getAllAircrafts();
-
+    this.dataService.addAircraft(aricraftData).subscribe({
+      next:(res)=>{
+        console.log("Saved to SQL :",res);
+        this.showToast=true;
         this.AircraftsRegistered.reset();
-        this.showToast = true;
-        setTimeout(() => {
-          this.showToast = false;
-        }, 2000);
+        setTimeout(()=>(this.showToast=false),2000);
       },
-      (error) => {
-        alert('Error connecting to Backend');
-        console.error('Error:', error);
-      },
-    );
+      error:(err)=> console.error("Database error:",err)
+    });
+
+    this.recentlyRegistered = this.dataService.getAircrafts();
+
+
+    //code before the spring backend
+    
+    // this.AircraftsRegistered.reset();
+    // this.showToast = true;
+    // setTimeout(() => {
+    //   this.showToast = false;
+    // }, 2000);
+  }
+
+  resetForm() {
+    this.dataService.resetFormValues(this.AircraftsRegistered);
   }
 }
