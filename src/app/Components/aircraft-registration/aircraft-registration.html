@@ -122,7 +122,7 @@
                 <option>UNDER_MAINTENANCE</option>
                 <option>RETIRED</option>
               </select>
-
+ 
               <div class="text-required">
                 @if(AircraftsRegistered.controls['status'].touched &&
                 AircraftsRegistered.controls['status'].errors?.['required']) {
@@ -161,7 +161,7 @@
               Register Aircraft
             </button>
 
-            <button type="button" class="register-btn">Reset</button>
+            <button type="button" class="register-btn" (click)="resetForm()">Reset</button>
           </div>
           <div class="toast" *ngIf="showToast">Aircraft sent to maintenance!</div>
         </form>

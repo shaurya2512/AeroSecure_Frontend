@@ -61,7 +61,7 @@
                 id="aircraftType"
                 name="aircraftType"
                 value="{{ aircraftDetails.aircraftType }}"
-          
+         
               >
                 <option>Passenger</option>
                 <option>Cargo</option>
@@ -171,7 +171,7 @@
                 <div>
                   <label>Issue Area</label>
 
-                  <select class="form-control"  [(ngModel)]="issueArea" name="issueArea">
+                  <select class="form-control" [(ngModel)]="issueArea" name="issueArea">
                     <option value="">Select issue</option>
 
                     <option>Engine</option>
@@ -190,7 +190,7 @@
                 <div>
                   <label>Severity Level</label>
 
-                  <select class="form-control"  [(ngModel)]="severityLevel" name="severityLevel">
+                  <select class="form-control" [(ngModel)]="severityLevel" name="severityLevel">
                     <option>LOW</option>
 
                     <option>MEDIUM</option>
@@ -205,7 +205,8 @@
                 <textarea
                   class="form-control textarea"
                   placeholder="Describe the issue or condition..."
-                  [(ngModel)]="remarks" name="remarks"
+                  [(ngModel)]="remarks"
+                  name="remarks"
                 ></textarea>
               </div>
             </div>
