@@ -11,30 +11,20 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './fleet-management.scss',
 })
 export class FleetManagement implements OnInit {
-  // aircraftDetails: any = {
-  //   aircraftId: '',
-  //   aircraftModel: '',
-  //   manufacturer: '',
-  //   aircraftType: '',
-  //   currentLocation: '',
-  //   status: '',
-  // };
-
-  // constructor(private route: ActivatedRoute) {}
-
-  // ngOnInit(): void {
-  //   this.aircraftDetails.aircraftId = this.route.snapshot.params['aircraftId'];
-  //   this.aircraftDetails.aircraftModel = this.route.snapshot.params['aircraftModel'];
-  //   this.aircraftDetails.manufacturer = this.route.snapshot.params['manufacturer'];
-  //   this.aircraftDetails.aircraftType = this.route.snapshot.params['aircraftType'];
-  //   this.aircraftDetails.currentLocation = this.route.snapshot.params['currentLocation'];
-
-  //   this.aircraftDetails.status = this.route.snapshot.params['status'];
-  // }
 
   aircraftDetails: any;
-  maintenanceRequired: string = '';
+  maintenanceRequired: string = ''; //yes or no radio button variable
   showToast: boolean = false;
+
+
+//form fields in the fleet management form section
+issueArea: string = '';
+severityLevel: string = '';
+remarks: string = '';
+
+
+
+
 
   constructor(
     private route: ActivatedRoute,
@@ -59,10 +49,16 @@ export class FleetManagement implements OnInit {
       setTimeout(() => {
         this.showToast = false;
 
-        this.router.navigate(['/air-reg']);
-      }, 2000);
-    } else if (this.maintenanceRequired === 'no') {
-      this.router.navigate(['/air-reg']);
-    }
+    this.dataService.sendToMaintenance(fleetData).subscribe({
+      next: (res: any) => {
+        this.showToast = true;
+        setTimeout(() => {
+          this.showToast = false;
+          this.router.navigate(['/air-reg']);
+        }, 2000);
+      },
+      error: (err: any) => console.error("Maintenance save failed", err)
+    });
   }
+}
 }

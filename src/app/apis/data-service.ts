@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class DataService {
+ 
   private isToggled: boolean = false;
 
   toggleState() {
@@ -158,6 +159,7 @@ export class DataService {
       status: 'RETIRED',
       registrationDate: '2025-12-27',
     },
+    
   ];
 
   // addAircraft(data: any) {  //without spring code
@@ -171,6 +173,8 @@ export class DataService {
     // 2. Send to Spring Boot for SQL storage
     return this.http.post(this.apiUrl, data, { responseType: 'text' });
   }
+
+
 
   getAircrafts() {
     return this.registeredAircrafts;
