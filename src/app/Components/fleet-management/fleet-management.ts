@@ -39,7 +39,7 @@ export class FleetManagement implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private dataService: DataService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -48,10 +48,7 @@ export class FleetManagement implements OnInit {
     if (aircraftId) {
       this.aircraftDetails = this.dataService.getAircraftById(aircraftId);
     }
-    
-    
   }
-
 
   onSubmit() {
     if (this.maintenanceRequired === 'yes') {
