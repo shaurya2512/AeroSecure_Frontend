@@ -29,7 +29,7 @@ remarks: string = '';
   constructor(
     private route: ActivatedRoute,
     private dataService: DataService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -38,20 +38,16 @@ remarks: string = '';
     if (aircraftId) {
       this.aircraftDetails = this.dataService.getAircraftById(aircraftId);
     }
-    
-    
   }
 
+  onSubmit() {
+    if (this.maintenanceRequired === 'yes') {
+      this.dataService.updateAircraftStatus(this.aircraftDetails.aircraftId, 'UNDER_MAINTENANCE');
 
-onSubmit() {
-  if (this.maintenanceRequired === 'yes') {
-    this.dataService.updateAircraftStatus(this.aircraftDetails.aircraftId, 'UNDER_MAINTENANCE');
-    const fleetData = {
-      aircraftId: this.aircraftDetails.aircraftId,
-      issueArea: this.issueArea,
-      severityLevel: this.severityLevel,
-      remarks: this.remarks
-    };
+      this.showToast = true;
+
+      setTimeout(() => {
+        this.showToast = false;
 
     this.dataService.sendToMaintenance(fleetData).subscribe({
       next: (res: any) => {

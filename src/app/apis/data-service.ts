@@ -120,24 +120,16 @@ export class DataService {
   }
 
   /* Aircraft Registration Service */
-//using springboot backend
+  //using springboot backend
 
+  private apiUrl = 'http://localhost:9090/admin/registeraircraft';
+  private fleetUrl = 'http://localhost:9090/admin/fleet/sendToMaintenance';
 
-
-private apiUrl = 'http://localhost:9090/admin/registeraircraft';
-private fleetUrl = 'http://localhost:9090/admin/fleet/sendToMaintenance';
-
-// Method for Fleet
-sendToMaintenance(fleetData: any): Observable<any> {
-  return this.http.post(this.fleetUrl, fleetData, { responseType: 'text' });
-}
-constructor(private http: HttpClient) {}
-
-
-
-
-
-
+  // Method for Fleet
+  sendToMaintenance(fleetData: any): Observable<any> {
+    return this.http.post(this.fleetUrl, fleetData, { responseType: 'text' });
+  }
+  constructor(private http: HttpClient) {}
 
   private registeredAircrafts: any[] = [
     {
@@ -174,11 +166,10 @@ constructor(private http: HttpClient) {}
   //   this.registeredAircrafts.push(data);
   // }
 
-
   addAircraft(data: any): Observable<any> {
     // 1. Add to local list for the UI table
     this.registeredAircrafts.push(data);
-    
+
     // 2. Send to Spring Boot for SQL storage
     return this.http.post(this.apiUrl, data, { responseType: 'text' });
   }
