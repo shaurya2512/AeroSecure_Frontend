@@ -4,7 +4,7 @@
       <h1>Fleet Management</h1>
       <h2>Welcome Fleet Manager !</h2>
     </div>
-    <div class="form-outer">
+    <div class="form-outer" *ngIf="aircraftDetails()">
       <div class="form-Details">
         <form>
           <div class="form-row">
@@ -14,7 +14,7 @@
                 type="text"
                 id="aircraftId"
                 name="aircraftId"
-                value="{{ aircraftDetails.aircraftId }}"
+                [value]="aircraftDetails().aircraftId"
                 readonly
               />
             </div>
@@ -24,7 +24,7 @@
                 type="text"
                 id="aircraftModel"
                 name="aircraftModel"
-                value="{{ aircraftDetails.aircraftModel }}"
+                [value]="aircraftDetails().aircraftModel"
                 readonly
               />
             </div>
@@ -50,7 +50,7 @@
                 type="text"
                 name="manufacturer"
                 id="manufacturer"
-                value="{{ aircraftDetails.manufacturer }}"
+                [value]="aircraftDetails().manufacturer"
                 readonly
               />
             </div>
@@ -72,7 +72,7 @@
                 type="text"
                 name="aircraftType"
                 id="aircraftType"
-                value="{{ aircraftDetails.aircraftType }}"
+                [value]="aircraftDetails().aircraftType"
                 readonly
               />
             </div>
@@ -85,7 +85,7 @@
                 type="text"
                 id="currentLocation"
                 name="currentLocation"
-                value="{{ aircraftDetails.currentLocation }}"
+                [value]="aircraftDetails().currentLocation"
                 readonly
               />
             </div>
@@ -102,7 +102,7 @@
                 type="text"
                 name="status"
                 id="status"
-                value="{{ aircraftDetails.status }}"
+                [value]="aircraftDetails().status"
                 readonly
               />
             </div>
@@ -115,7 +115,7 @@
                 type="date"
                 id="registrationDate"
                 name="registrationDate"
-                value="{{ aircraftDetails.registrationDate }}"
+                [value]="aircraftDetails().registrationDate"
                 readonly
               />
             </div>
@@ -129,7 +129,7 @@
             <div class="form-row">
               <label>Status</label>
 
-              <select class="form-control" value="{{ aircraftDetails.status }}">
+              <select class="form-control" [value]="aircraftDetails().status">
                 <option value="ACTIVE">ACTIVE</option>
 
                 <option value="UNDER_MAINTENANCE">UNDER_MAINTENANCE</option>
