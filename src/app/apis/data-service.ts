@@ -7,6 +7,10 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class DataService {
+
+  //Everything in this service belongs to maintenance scheduling module......
+
+  //Aircraft registration and fleet management modules have their own respective services...not this one
  
   private isToggled: boolean = false;
 
@@ -119,82 +123,5 @@ export class DataService {
     return 'TeamAeroSecure';
   }
 
-  /* Aircraft Registration Service */
-  //using springboot backend
-
-  private apiUrl = 'http://localhost:9090/admin/registeraircraft';
-  private fleetUrl = 'http://localhost:9090/admin/fleet/sendToMaintenance';
-
-  // Method for Fleet
-  sendToMaintenance(fleetData: any): Observable<any> {
-    return this.http.post(this.fleetUrl, fleetData, { responseType: 'text' });
-  }
-  constructor(private http: HttpClient) {}
-
-  private registeredAircrafts: any[] = [
-    {
-      aircraftId: 'AI101',
-      aircraftModel: 'A320',
-      manufacturer: 'Airbus',
-      aircraftType: 'Passenger',
-      currentLocation: 'Delhi',
-      status: 'UNDER_MAINTENANCE',
-      registrationDate: '2025-12-25',
-    },
-    {
-      aircraftId: 'BI102',
-      aircraftModel: 'B420',
-      manufacturer: 'Boeing',
-      aircraftType: 'Cargo',
-      currentLocation: 'Pune',
-      status: 'ACTIVE',
-      registrationDate: '2025-12-26',
-    },
-    {
-      aircraftId: 'AA102',
-      aircraftModel: 'A420',
-      manufacturer: 'ATR',
-      aircraftType: 'Private/Business Jet',
-      currentLocation: 'Mumbai',
-      status: 'RETIRED',
-      registrationDate: '2025-12-27',
-    },
-    
-  ];
-
-  // addAircraft(data: any) {  //without spring code
-  //   this.registeredAircrafts.push(data);
-  // }
-
-  addAircraft(data: any): Observable<any> {
-    // 1. Add to local list for the UI table
-    this.registeredAircrafts.push(data);
-
-    // 2. Send to Spring Boot for SQL storage
-    return this.http.post(this.apiUrl, data, { responseType: 'text' });
-  }
-
-
-
-  getAircrafts() {
-    return this.registeredAircrafts;
-  }
-
-  resetFormValues(formValues: FormGroup) {
-    return formValues.reset();
-  }
-
-  /* Fleet Management Service */
-
-  getAircraftById(id: string) {
-    return this.registeredAircrafts.find((aircraft) => aircraft.aircraftId === id);
-  }
-
-  updateAircraftStatus(id: string, newStatus: string) {
-    const aircraft = this.registeredAircrafts.find((a) => a.aircraftId === id);
-
-    if (aircraft) {
-      aircraft.status = newStatus;
-    }
-  }
+ 
 }

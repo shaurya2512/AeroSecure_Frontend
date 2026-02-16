@@ -187,7 +187,7 @@
               <th>Fleet Management</th>
             </tr>
           </thead>
-          <tbody>
+          <!-- <tbody>
             <tr *ngFor="let ac of recentlyRegistered">
               <td>{{ ac.aircraftId }}</td>
               <td>{{ ac.aircraftModel }}</td>
@@ -213,7 +213,34 @@
                 </button>
               </td>
             </tr>
-          </tbody>
+          </tbody> -->
+          <tbody>
+  <tr *ngFor="let ac of recentlyRegistered()">
+    <td>{{ ac.aircraftId }}</td>
+    <td>{{ ac.aircraftModel }}</td>
+    <td>{{ ac.manufacturer }}</td>
+    <td>{{ ac.aircraftType }}</td>
+    <td>{{ ac.currentLocation }}</td>
+    <td>
+      <span *ngIf="ac.status"
+        [ngClass]="{
+          'status-active': ac.status === 'ACTIVE',
+          'status-under-maintenance': ac.status === 'UNDER_MAINTENANCE',
+          'status-retired': ac.status === 'RETIRED'
+        }"
+        class="status-badge"
+      >
+        {{ (ac.status || '').replace('_', ' ') | titlecase }}
+      </span>
+    </td>
+    <td>{{ ac.registrationDate | date: 'dd-MM-yyyy' }}</td>
+    <td>
+      <button class="manage-btn" [routerLink]="['/fleet-mana', ac.aircraftId]">
+        Manage
+      </button>
+    </td>
+  </tr>
+</tbody>
         </table>
       </div>
     </section>
