@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-// import { DataService } from '../../apis/data-service';
-import { RouterLink, Router } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-navbar',
@@ -10,11 +10,38 @@ import { CommonModule } from '@angular/common';
   styleUrl: './navbar.scss',
 })
 export class Navbar {
-  constructor(private router: Router) {}
+  // Inject HttpClient
+  http = inject(HttpClient);
+  router = inject(Router);
 
   logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('token');
-    this.router.navigate(['']);
+    this.http
+      .post(
+        'http://localhost:9090/auth/logout',
+        {},
+        {
+          withCredentials: true, // Keep this! It deletes the cookie.
+          responseType: 'text', // <--- ADD THIS LINE (The Fix)
+        },
+      )
+      .subscribe({
+        next: (response) => {
+          // console.log('Logout success:', response); // Now you can see the text!
+          alert(response);
+
+          // Clear frontend data
+          localStorage.removeItem('role');
+          localStorage.removeItem('userId');
+
+          // Redirect to Login
+          this.router.navigate(['/']);
+        },
+        error: (err) => {
+          console.error('Logout failed', err);
+          // Force logout anyway
+          localStorage.clear();
+          this.router.navigate(['/']);
+        },
+      });
   }
 }

@@ -57,42 +57,47 @@ export class Login implements OnInit, OnDestroy {
   showPassword = false;
 
   // Keep your imports and existing properties (images, index, loginObj, etc.) exactly as they are.
-
   updateValue(form: NgForm) {
-    if (form.invalid) return;
+    // 1. Validation: Don't send empty forms
+    // if (form.invalid) return console.log('Form is invalid');
 
     const loginRequest = {
       username: this.loginObj.emailId,
       password: this.loginObj.password,
     };
 
+    // 2. Send Creds to Backend
     this.http.post<any>('http://localhost:9090/auth/login', loginRequest).subscribe({
       next: (response: any) => {
-        // Response is now: { jwt: "...", userId: "...", role: "Admin" }
+        if (response) {
+          // SECURITY NOTE: We rely on the backend setting an HttpOnly Cookie for the JWT.
+          // We only store non-sensitive data here for the UI to use.
+          localStorage.setItem('role', response.role);
+          localStorage.setItem('userId', response.userId);
 
-        if (response && response.jwt) {
-          localStorage.setItem('token', response.jwt);
-
-          // SECURITY FIX: We switch based on the BACKEND response, not the frontend dropdown
-          // सुरक्षा सुधार: हम अब बैकएंड से आए रोल को चेक करेंगे, यूजर के सिलेक्शन को नहीं
-          const userRole = response.role;
-
+          const userRole = response.role.trim();
+          // 3. Role-Based Redirection
           switch (userRole) {
             case 'Admin':
               this.router.navigate(['/admin']);
               break;
-
-            case 'Manager':
+            case 'FleetManager':
+              this.router.navigate(['/air-reg']);
+              break;
+            case 'MaintenanceManager':
               this.router.navigate(['/maintenance-load']);
               break;
-
+            case 'InventoryManager':
+              this.router.navigate(['/inventory-mana']);
+              break;
+            case 'ComplianceManager':
+              this.router.navigate(['/comp-safe']);
+              break;
             case 'Engineer':
               this.router.navigate(['/eng-dash']);
               break;
-
             default:
-              console.error('Unknown role received from backend:', userRole);
-              alert('Login successful, but you have no assigned role.');
+              alert('Login successful, but role is not recognized.');
           }
         }
       },
