@@ -31,6 +31,23 @@ body {
 .card:hover {
   background-color: #e5e5e5;
 }
+.Acard {
+  flex: 1;
+  padding: 15px;
+  border-radius: 6px;
+  text-align-last: center;
+  font-weight: bold;
+  
+background-size: cover;
+background-position: center;
+
+}
+
+.Acard {
+  /* ...other styles */
+  background-image: url('https://img.freepik.com/premium-vector/supplier-flat-icon-simple-sign-from-procurement-process-collection-creative-supplier-icon-illustration-web-design-infographics-more_676904-1790.jpg');
+}
+
 /* Section */
 .section {
   background: white;

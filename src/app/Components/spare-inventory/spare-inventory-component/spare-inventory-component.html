@@ -1,18 +1,80 @@
 <div class="container">
+
   <!-- Header -->
   <div class="header">
     <h2>Spare Parts Inventory & Procurement Module</h2>
   </div>
-  <!-- Feature Cards -->
+
+<!-- Feature Cards -->
+
   <div class="features">
-    <button class="card" (click)="onManageInventory()">⚙️ Manage Inventory</button>
-    <button class="card" (click)="onAutomatedProcurement()">⚡ Automated Procurement</button>
-    <button class="card" (click)="onSupplierDirector()">🏭 Supplier Directory</button>
-  </div>
-  <!-- routing part show -->
+  <button class="card"  >⚙️ Manage Inventory</button>
+
+<!--Automated procurement--> 
+
+  <button   class="card"  (click)="onButtonClick()">⚡ Automated Procurement
+  {{ showTable ? 'Hide Table' : 'Show Table' }}
+  </button>
+
+
+<!--supplier directory -->
+
+
+   </div>
+
+<!--automation table-->
+
+  <div *ngIf="showTable" style="margin-top: 10px;">
+  <table width="100%">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of data">
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.role }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<br>
+
+<!-- supplier table-->
+
+<div *ngIf="ShowTable" class="table-wrap">
+  <table class="spares">
+    <thead>
+      <tr>
+        <th>Photo</th>
+        <th>Part ID</th>
+        <th>Part Name</th>
+        <th>Brand</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of parts">
+        <td class="photo">
+          <img [src]="p.photo"
+               [alt]="p.name"
+               >
+        </td>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.brand }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
   <!-- Inventory Table -->
-  <div class="section" *ngIf="isCard === 'manage'">
+
+  <div class="section">
     <h3>Spare Parts Inventory List</h3>
     <table>
       <thead>
@@ -22,7 +84,7 @@
           <th>Quantity</th>
           <th>Status</th>
           <th>Supplier</th>
-          <th>Action</th>
+          
         </tr>
       </thead>
       <tbody>
@@ -40,42 +102,44 @@
             </span>
           </td>
           <td>{{ part.supplier }}</td>
-          <td>
-            <button class="btn">View</button>
-          </td>
+         
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="section" *ngIf="isCard === 'automated'">
-    <app-automated-procurement></app-automated-procurement>
-  </div>
-
-  <div class="section" *ngIf="isCard === 'supply'">
-    <app-supplier-directory></app-supplier-directory>
-  </div>
   <!-- Bottom Section -->
+
   <div class="bottom">
+
     <!-- Workflow -->
-    <div class="workflow">
-      <h3>Procurement Workflow</h3>
-      <ul>
-        <li>Low Stock Alert</li>
-        <li>Create PO</li>
-        <li>Approval</li>
-        <li>Receive Parts</li>
-        <li class="restock">Restock</li>
-      </ul>
+
+    <div class="features">
+     
+      
+<button class="Acard" (click)="toggle()">🏭 Supplier Directory
+      {{ ShowTable ? 'Hide Spare Parts' : 'Show Spare Parts' }}
+    </button>
     </div>
     <!-- Add Form -->
-    <div class="form">
-      <h3>Add New Spare Part</h3>
-      <input type="text" placeholder="Part Name" />
-      <input type="number" placeholder="Initial Quantity" />
-      <input type="text" placeholder="Preferred Supplier" />
-      <input type="number" placeholder="Reorder Level" />
-      <button class="save">Save</button>
-    </div>
-  </div>
+
+  
+
+   
+<!--reactive form -->
+<div class="form input">
+  <h3>Add New Spare Part</h3>
+  <form [formGroup]="inventoryForm" (ngSubmit)="showValue()">
+    
+    <input type="text" formControlName="id" placeholder="Part ID (e.g., SP-004)" />
+    
+    <input type="text" formControlName="name" placeholder="Part Name" />
+    
+    <input type="number" formControlName="qty" placeholder="Quantity" />
+    
+    <input type="text" formControlName="supplier" placeholder="Supplier Name" />
+
+    <button type="submit" [disabled]="inventoryForm.invalid">Add to Inventory</button>
+  </form>
 </div>
+
