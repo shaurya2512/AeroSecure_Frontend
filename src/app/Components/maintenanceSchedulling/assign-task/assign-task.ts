@@ -1,56 +1,54 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { DataService } from '../../../apis/data-service';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
+import { EngineerData } from '../engineerData.model';
 
 @Component({
   selector: 'app-assign-task',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './assign-task.html',
   styleUrl: './assign-task.scss',
 })
 export class AssignTask implements OnInit {
-  constructor(private engineerData: DataService) {}
-  craftId: any = [];
-  engData: any = [];
-  taskDesc: any = [];
-  date: any;
+  constructor(private maintenanceDetailService: DataService) {}
 
-  inputCraftId: string = '';
-  inputEngData: string = '';
-  inputTaskDesc: string = '';
   primary = 'primary';
+  taskData: any;
+  engineerData = signal<EngineerData[]>([]);
 
-  registerSchedule = {
-    id: '',
-    taskDecprition: '',
-    scheduleDate: '',
-    status: 'planned',
-  };
+  ngOnInit() {
+    this.maintenanceDetailService.getEngineersData().subscribe({
+      next: (data) => {
+        this.engineerData.set(data);
+      },
+    });
+  }
+
+  maintenanceForm = new FormGroup({
+    maintenanceScheduleDate: new FormControl('', Validators.required),
+    maintenanceStatus: new FormControl('', Validators.required),
+    fleet_id: new FormControl('', Validators.required),
+    engineer_id: new FormControl('', Validators.required),
+  });
 
   toggelState() {
-    this.engineerData.toggleState();
-  }
-  ngOnInit() {
-    this.engData = this.engineerData.engineerData();
-    this.craftId = this.engineerData.aircraftIds();
-    this.taskDesc = this.engineerData.taskDesc();
-  }
-
-  pushRegisterSchedule() {
-    this.registerSchedule.id = this.inputCraftId;
-    this.registerSchedule.taskDecprition = this.inputTaskDesc;
-    this.registerSchedule.scheduleDate = this.date;
+    this.maintenanceDetailService.toggleState();
   }
 
   submit() {
-    // alert('successfully added!');
-    this.pushRegisterSchedule();
-    this.engineerData.pushCraftDetail(this.registerSchedule);
-    this.inputEngData = '';
-    this.inputTaskDesc = '';
-    this.inputCraftId = '';
-    this.date = '';
-    // console.log(this.engineerData.craftdetail);
+    this.taskData = this.maintenanceForm.value;
+    this.maintenanceDetailService.assignNewMaintenance(this.taskData).subscribe({
+      next: (response) => console.log('Success!', response),
+      error: (err) => console.log('Oops!', err),
+    });
+    this.maintenanceForm.reset();
+    this.taskData = [];
   }
 }

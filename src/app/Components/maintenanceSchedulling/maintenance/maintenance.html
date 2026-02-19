@@ -5,17 +5,21 @@
     <table class="maintenance-table">
       <thead class="table-head">
         <tr>
+          <th>Fleet Id</th>
           <th>Aircraft ID</th>
+          <th>issue Area</th>
           <th>Task Description</th>
-          <th>Status</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>No Data</td>
-          <td>No Data</td>
-          <td>No Data</td>
-        </tr>
+        @for (task of newFleetTask(); track $index) {
+          <tr>
+            <td>{{ task.fleetId }}</td>
+            <td>{{ task.aircraftId }}</td>
+            <td>{{ task.issueArea }}</td>
+            <td>{{ task.conditionalRemarks }}</td>
+          </tr>
+        }
       </tbody>
     </table>
   </div>
@@ -25,54 +29,46 @@
       <thead class="table-head">
         <tr>
           <th>Aircraft ID</th>
+          <th>issue Area</th>
+          <th>engineer</th>
           <th>Task Description</th>
           <th>Scheduled Date</th>
           <th>Status</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of scheduleDeatil">
-          <td>{{ data.id }}</td>
-          <td>{{ data.taskDecprition }}</td>
-          <td>{{ data.scheduleDate }}</td>
-          <td
-            [ngClass]="{
-              'status-active': data.status === 'In-progress',
-              'status-pending': data.status === 'planned',
-              'status-completed': data.status === 'completed'
-            }"
-          >
-            {{ data.status }}
-          </td>
-        </tr>
+        @for (data of maintenanceScheduleDetail(); track $index) {
+          <tr>
+            <td>{{ data.aircraftId }}</td>
+            <td>{{ data.issueArea }}</td>
+            <td>{{ data.engineerName }}</td>
+            <td>{{ data.conditionalRemarks }}</td>
+            <td>{{ data.maintenanceScheduleDate }}</td>
+            <td
+              [ngClass]="{
+                'status-active': data.maintenanceStatus === 'In-progress',
+                'status-pending': data.maintenanceStatus === 'planned',
+                'status-completed': data.maintenanceStatus === 'completed',
+              }"
+            >
+              {{ data.maintenanceStatus }}
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">No maintenance records found.</td>
+          </tr>
+        }
       </tbody>
     </table>
-  </div>
-  <div class="table-container">
-    <h3 class="table-heading">Inventory</h3>
-    <table class="maintenance-table">
-      <thead class="table-head">
-        <tr>
-          <th>Aircraft ID</th>
-          <th>Task Description</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>No Data</td>
-          <td>No Data</td>
-          <td>No Data</td>
-        </tr>
-      </tbody>
-    </table>
+
+    <!-- <div>{{ maintenanceScheduleDeatil | json }}</div> -->
   </div>
   <div
     [ngClass]="{
-        
-        'toggle-state-false':toggleState()===false,
-        'toggle-state-true':toggleState()===true,
-  }"
+      'toggle-state-false': toggleState() === false,
+      'toggle-state-true': toggleState() === true,
+    }"
   >
     <div class="opacity-div"></div>
     <div class="assign-task-div">

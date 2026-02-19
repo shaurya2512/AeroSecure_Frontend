@@ -9,18 +9,19 @@ import { DataService } from '../../../apis/data-service';
   templateUrl: './maintenance-header.html',
   styleUrl: './maintenance-header.scss',
 })
-export class MaintenanceHeader implements OnInit {
+export class MaintenanceHeader {
   constructor(private data: DataService) {}
+
   idData: any = [];
   statusData: any = [];
   toggleState() {
     this.data.toggleState();
   }
 
-  ngOnInit() {
-    this.idData = this.data.aircraftIds();
-    this.statusData = this.data.statusName();
-  }
+  // ngOnInit() {
+  //   this.idData = this.data.aircraftIds();
+  //   this.statusData = this.data.statusName();
+  // }
 
   idValue: number = 0;
   statusValue = '';
