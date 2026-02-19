@@ -37,3 +37,29 @@
   background-color: #facc15;
   color: #04a961;
 }
+
+
+
+/* 1. Fix the main Select box height and alignment */
+::ng-deep .p-select {
+  height: 45px !important;    /* Force a standard height */
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;     /* Make it fill the 300px container */
+  padding: 0 10px !important; /* Add some side padding */
+}
+
+/* 2. Fix the label inside so it's not cut off */
+::ng-deep .p-select-label {
+  line-height: 45px !important; 
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* 3. Ensure the arrow icon is centered */
+::ng-deep .p-select-dropdown {
+  height: 45px !important;
+  display: flex !important;
+  align-items: center !important;
+}

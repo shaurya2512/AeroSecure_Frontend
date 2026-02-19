@@ -1,3 +1,25 @@
+<!-- <div class="kpi-container">
+  <div class="kpi-cards" *ngFor="let kpi of kpis" [ngClass]="kpi.color">
+    <div class="kpi-value">{{ kpi.value }}</div>
+    <div class="kpi-title">{{ kpi.title }}</div>
+  </div>
+</div> -->
+
+
+<div class="analytics-header">
+  <h3>Select Aircraft to View Reports</h3>
+  
+  <p-select 
+    [options]="aircraftOptions" 
+    [(ngModel)]="selectedAircraft" 
+    optionLabel="label" 
+    placeholder="Select an Aircraft"
+    appendTo="body"
+    (onChange)="onAircraftChange($event)"
+    [style]="{'width':'300px'}"
+  ></p-select>
+</div>
+
 <div class="kpi-container">
   <div class="kpi-cards" *ngFor="let kpi of kpis" [ngClass]="kpi.color">
     <div class="kpi-value">{{ kpi.value }}</div>

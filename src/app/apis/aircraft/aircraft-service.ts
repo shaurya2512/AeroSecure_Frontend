@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+  import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -35,6 +35,13 @@ export class AircraftService {
   resetFormValues(formValues: FormGroup) {
     return formValues.reset();
   }
+
+
+ // new added 
+  getAircraftForDropdown() {
+  // Using the path you defined in the controller: /admin/dropdown-list
+  return this.http.get<any[]>('http://localhost:9091/admin/dropdown-list');
+    }
 
 
 }
