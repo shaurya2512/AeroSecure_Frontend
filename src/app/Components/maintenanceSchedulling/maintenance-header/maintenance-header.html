@@ -1,20 +1,15 @@
 <div class="main-bar">
+  <!-- Filter part done -->
   <div class="filter">
-    <label for="filter">Filter |</label>
-
-    <select [(ngModel)]="idValue">
-      <option *ngFor="let data of idData" [value]="data.value" type="select">
-        {{ data.name }}
-      </option>
-    </select>
-    <label for="by-id" class="lvl">ID</label>
-
-    <select [(ngModel)]="statusValue">
-      <option [value]="data.name" *ngFor="let data of statusData">{{ data.name }}</option>
-    </select>
-    <label for="filter-status" class="lvl">Status</label>
-    <button type="button" class="search">Search</button>
+    <form [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+      <label for="filter">Filter |</label>
+      <input type="text" formControlName="filterById" [(ngModel)]="id" />
+      <label for="by-id" class="lvl">ID</label>
+      <button type="submit" class="search" [disabled]="!filterForm.valid">Search</button>
+    </form>
   </div>
+
+  <!-- Assign button work -->
   <div class="task-btn-side">
     <button class="assign-btn" (click)="toggleState()">Assign Task</button>
   </div>

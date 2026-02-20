@@ -24,13 +24,19 @@
   font-weight: bold;
 }
 
-.filter select {
+.filter input {
   height: 25px;
   width: 100px;
-  margin-left: 15px;
+  margin-left: 10px;
   text-align: center;
   border-radius: 5px;
   background-color: rgba(128, 128, 128, 0.2);
+}
+
+filter input[type='number']::-webkit-outer-spin-button,
+.filter input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .task-btn-side {

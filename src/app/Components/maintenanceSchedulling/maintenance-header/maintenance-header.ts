@@ -1,21 +1,37 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { DataService } from '../../../apis/data-service';
-
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
+import { MaintenanceService } from '../../../apis/maintenance/maintenance-service';
 @Component({
   selector: 'app-maintenance-header',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './maintenance-header.html',
   styleUrl: './maintenance-header.scss',
 })
 export class MaintenanceHeader {
-  constructor(private data: DataService) {}
+  constructor(private data: MaintenanceService) {}
 
-  idData: any = [];
-  statusData: any = [];
+  filterForm = new FormGroup({
+    filterById: new FormControl('', Validators.required),
+  });
+
   toggleState() {
     this.data.toggleState();
+  }
+
+  @Output() message = new EventEmitter();
+
+  id: string = '';
+
+  onSubmit() {
+    this.message.emit(this.id);
+    this.filterForm.reset();
   }
 
   // ngOnInit() {
@@ -23,6 +39,6 @@ export class MaintenanceHeader {
   //   this.statusData = this.data.statusName();
   // }
 
-  idValue: number = 0;
-  statusValue = '';
+  // idValue: number = 0;
+  // statusValue = '';
 }

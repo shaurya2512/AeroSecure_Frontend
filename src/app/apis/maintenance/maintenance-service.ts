@@ -1,17 +1,20 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { MaintenanceRecord } from '../Components/maintenanceSchedulling/maintenance.model';
-import { EngineerData } from '../Components/maintenanceSchedulling/engineerData.model';
-import { NewFleetTask } from '../Components/maintenanceSchedulling/newFleetTask.model';
+import { MaintenanceRecord } from '../../Components/maintenanceSchedulling/maintenance.model';
+import { EngineerData } from '../../Components/maintenanceSchedulling/engineerData.model';
+import { NewFleetTask } from '../../Components/maintenanceSchedulling/newFleetTask.model';
 
 @Injectable({
   providedIn: 'root',
 })
-export class DataService {
+export class MaintenanceService {
   update(): string {
     throw new Error('Method not implemented.');
   }
+
+  private getFilterMaintenanceDataUrl =
+    'http://localhost:9090/api/maintenanceSchedulling/filterData';
 
   private getNewTaskUrl = 'http://localhost:9090/api/maintenanceSchedulling/newTask';
 
@@ -24,6 +27,11 @@ export class DataService {
     'http://localhost:9090/api/maintenanceSchedulling/maintenanceCreate';
 
   constructor(private http: HttpClient) {}
+
+  getFilterData(id: string): Observable<MaintenanceRecord[]> {
+    const params = new HttpParams().set('id', id);
+    return this.http.get<MaintenanceRecord[]>(this.getFilterMaintenanceDataUrl, { params });
+  }
 
   //for getting data from the database
   getMaintenanceTasks(): Observable<MaintenanceRecord[]> {

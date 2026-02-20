@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DataService } from '../../../apis/data-service';
+import { MaintenanceService } from '../../../apis/maintenance/maintenance-service';
 import { AssignTask } from '../assign-task/assign-task';
 import { MaintenanceHeader } from '../maintenance-header/maintenance-header';
 import { MaintenanceRecord } from '../maintenance.model';
@@ -14,7 +14,7 @@ import { NewFleetTask } from '../newFleetTask.model';
   styleUrl: './maintenance.scss',
 })
 export class Maintenance implements OnInit {
-  constructor(private maintenanceScheduleService: DataService) {}
+  constructor(private maintenanceScheduleService: MaintenanceService) {}
   maintenanceScheduleDetail = signal<MaintenanceRecord[]>([]);
   newFleetTask = signal<NewFleetTask[]>([]);
   // value: any;
@@ -23,14 +23,12 @@ export class Maintenance implements OnInit {
     this.maintenanceScheduleService.getMaintenanceTasks().subscribe({
       next: (data) => {
         this.maintenanceScheduleDetail.set(data);
-        console.log('Data received :', this.maintenanceScheduleDetail);
       },
     });
 
     this.maintenanceScheduleService.getNewTask().subscribe({
       next: (data) => {
         this.newFleetTask.set(data);
-        console.log('received new task:', this.newFleetTask);
       },
     });
   }
@@ -39,4 +37,16 @@ export class Maintenance implements OnInit {
   toggleState = () => {
     return this.maintenanceScheduleService.getToggleState();
   };
+
+  id = signal<string>('');
+  show = signal<string>('');
+
+  receivedata(num: string) {
+    this.id.set(num);
+    this.maintenanceScheduleService.getFilterData(this.id()).subscribe({
+      next: (data) => {
+        this.maintenanceScheduleDetail.set(data);
+      },
+    });
+  }
 }
