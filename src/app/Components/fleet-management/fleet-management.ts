@@ -1,6 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-//import { DataService } from '../../apis/data-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FleetService } from '../../apis/fleet/fleet-service';
@@ -12,7 +11,7 @@ import { FleetService } from '../../apis/fleet/fleet-service';
   styleUrl: './fleet-management.scss',
 })
 export class FleetManagement implements OnInit {
- aircraftDetails = signal<any>(null);
+  aircraftDetails = signal<any>(null);
   maintenanceRequired: string = ''; //yes or no radio button variable
   showToast: boolean = false;
   issueArea: string = '';
@@ -22,26 +21,24 @@ export class FleetManagement implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private fleetService : FleetService
+    private fleetService: FleetService,
   ) {}
 
   ngOnInit(): void {
-  const aircraftId = this.route.snapshot.paramMap.get('aircraftId');
+    const aircraftId = this.route.snapshot.paramMap.get('aircraftId');
 
- 
     if (aircraftId) {
       this.fleetService.getAircraftById(aircraftId).subscribe({
         next: (data) => {
           // Use .set() to update the value
-          this.aircraftDetails.set(data); 
-        }
+          this.aircraftDetails.set(data);
+        },
       });
     }
   }
-  
 
   onSubmit() {
-    const details= this.aircraftDetails();
+    const details = this.aircraftDetails();
 
     if (details && this.maintenanceRequired === 'yes') {
       this.fleetService.updateAircraftStatus(details.aircraftId, 'UNDER_MAINTENANCE');

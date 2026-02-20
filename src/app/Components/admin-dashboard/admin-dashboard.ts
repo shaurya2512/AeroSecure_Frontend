@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { DataService } from '../../apis/data-service';
+import { MaintenanceService } from '../../apis/maintenance/maintenance-service';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -13,7 +13,7 @@ import { DataService } from '../../apis/data-service';
 export class AdminDashboard {
   adminName = '';
 
-  constructor(private DataServe: DataService) {}
+  constructor(private DataServe: MaintenanceService) {}
 
   ngOnInit() {
     this.adminName = this.DataServe.update();

@@ -1,5 +1,4 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { DataService } from '../../../apis/data-service';
 import { CommonModule } from '@angular/common';
 import {
   FormControl,
@@ -9,6 +8,7 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { EngineerData } from '../engineerData.model';
+import { MaintenanceService } from '../../../apis/maintenance/maintenance-service';
 
 @Component({
   selector: 'app-assign-task',
@@ -17,7 +17,7 @@ import { EngineerData } from '../engineerData.model';
   styleUrl: './assign-task.scss',
 })
 export class AssignTask implements OnInit {
-  constructor(private maintenanceDetailService: DataService) {}
+  constructor(private maintenanceDetailService: MaintenanceService) {}
 
   primary = 'primary';
   taskData: any;
