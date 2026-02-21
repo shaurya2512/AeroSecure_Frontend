@@ -87,7 +87,7 @@ export class KpiCards implements OnInit {
     // We will build this API call next to fill your cards with real math!
     console.log('Fetching live analytics for:', aircraftId);
 
-    this.http.get<any>(`http://localhost:909/api/analytics/summary/${aircraftId}`)
+    this.http.get<any>(`http://localhost:9090/api/analytics/summary/${aircraftId}`)
       .subscribe({
         next: (data) => {
           // Mapping backend JSON to our UI cards
