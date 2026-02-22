@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class EngineerService {
-  private baseUrl = 'http://localhost:9090/api/maintenance'; // Matches your Backend Controller
+  private baseUrl = 'http://localhost:9090/api/engineer';
 
   constructor(private http: HttpClient) {}
 

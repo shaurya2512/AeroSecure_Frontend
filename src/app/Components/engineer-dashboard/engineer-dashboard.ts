@@ -6,6 +6,7 @@ import { Button } from 'primeng/button';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { EngineerService } from '../../apis/engineerService/engineer-service';
+import { EngineerData } from './engineer-model';
 @Component({
   selector: 'app-engineer-dashboard',
   standalone: true, // Based on your imports list
@@ -14,9 +15,8 @@ import { EngineerService } from '../../apis/engineerService/engineer-service';
   styleUrls: ['./engineer-dashboard.scss'],
 })
 export class EngineerDashboard implements OnInit {
-  aircraftList: any[] = [];
+  aircraftList = signal<EngineerData[]>([]);
 
-  // constructor(private engnineerService: EngineerService) {}
   constructor(
     private engnineerService: EngineerService,
     private cdr: ChangeDetectorRef,
@@ -26,35 +26,31 @@ export class EngineerDashboard implements OnInit {
     this.loadTasks();
   }
 
-  // Fetch real data from Backend
   loadTasks() {
     this.engnineerService.getAllTasks().subscribe({
       next: (data) => {
-        this.aircraftList = data;
-        // 3. Manually trigger a check to stop the NG0100 error
+        this.aircraftList.set(data);
         this.cdr.detectChanges();
+        console.log(data);
       },
       error: (err) => console.error('Error fetching tasks', err),
     });
   }
 
   startMaintenance(aircraft: any) {
-    // Calls Backend PutMapping: /api/maintenance/start/{id}
-    this.engnineerService.startTask(aircraft.maintenanceId).subscribe({
+    this.engnineerService.startTask(aircraft).subscribe({
       next: () => {
         console.log('Task Started');
-        this.loadTasks(); // Refresh table to show "IN-PROGRESS" and save timestamp
+        this.loadTasks();
       },
     });
   }
 
   completeMaintenance(aircraft: any) {
-    // Calls Backend PutMapping: /api/maintenance/end/{id}
-    this.engnineerService.endTask(aircraft.maintenanceId).subscribe({
+    this.engnineerService.endTask(aircraft).subscribe({
       next: () => {
         console.log('Task Completed');
-        this.loadTasks(); // Refresh table to show "COMPLETED" and save timestamp
-        // This is where your reporting module will eventually trigger!
+        this.loadTasks();
       },
     });
   }

@@ -31,9 +31,5 @@ export class AircraftService {
     return formValues.reset();
   }
 
-  // new added
-  getAircraftForDropdown() {
-    // Using the path you defined in the controller: /admin/dropdown-list
-    return this.http.get<any[]>('http://localhost:9090/admin/dropdown-list');
-  }
+  
 }
