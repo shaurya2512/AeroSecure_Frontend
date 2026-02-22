@@ -9,14 +9,14 @@ export const routes: Routes = [
   {
     path: 'admin',
     canActivate: [authGuard],
-    data: { roles: ['Admin'] }, // Only Admin
+    data: { roles: ['Admin'] },
     loadComponent: () =>
       import('./Components/admin-dashboard/admin-dashboard').then((m) => m.AdminDashboard),
   },
   {
-    path: 'air-reg', // Fleet Management
+    path: 'air-reg',
     canActivate: [authGuard],
-    data: { roles: ['Admin', 'FleetManager'] }, // Admin and Fleet Manager
+    data: { roles: ['Admin', 'FleetManager'] },
     loadComponent: () =>
       import('./Components/aircraft-registration/aircraft-registration').then(
         (m) => m.AircraftRegistration,
@@ -74,7 +74,7 @@ export const routes: Routes = [
   {
     path: 'analysis-reports',
     canActivate: [authGuard],
-    data: { roles: ['Admin'] }, // Only Admin
+    data: { roles: ['Admin'] },
 
     loadComponent: () =>
       import('./Components/analysisReports/all-analysis/all-analysis').then((m) => m.AllAnalysis),
@@ -82,7 +82,7 @@ export const routes: Routes = [
   {
     path: 'fleet-mana/:aircraftId',
     canActivate: [authGuard],
-    data: { roles: ['Admin', 'FleetManager'] }, // Admin and Fleet Manager
+    data: { roles: ['Admin', 'FleetManager'] },
 
     loadComponent: () =>
       import('./Components/fleet-management/fleet-management').then((m) => m.FleetManagement),

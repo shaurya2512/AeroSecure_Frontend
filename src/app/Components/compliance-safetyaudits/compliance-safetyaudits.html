@@ -1,25 +1,9 @@
 <div class="first-card">
-  <h2>Audit List Page</h2>
+  <h2>Compliance And Safety Audits</h2>
   <button (click)="showToggle()">+ Add Safety Audit</button>
 </div>
 
 <div class="second-card">
-  <p id="heading-air">
-    Aircraft: <span>{{ aircraftId }}</span>
-  </p>
-
-  <div class="inner-b">
-    <p>
-      Current Status: <span id="active-s">{{ isActive }}</span>
-    </p>
-    <p>Last Audit: {{ dateOfAudit }}</p>
-    <p>
-      Overall Compliance: <span id="compliant-s">{{ isCompliant }}</span>
-    </p>
-  </div>
-</div>
-
-<div class="third-card">
   <div class="first">
     <div class="left">TA</div>
     <div class="right">
@@ -46,22 +30,53 @@
   </div>
 </div>
 
-<div class="audit-page">
+<div class="audit-page" style="height: 300px">
   <div class="top-card">
-    <h2>Compliance Audits</h2>
-    <button (click)="showManuToggle()">+ Manu Audit</button>
+    <h2>New Maintenance Completed</h2>
   </div>
 
   <table class="audit-table">
     <thead>
       <tr>
+        <th>Maintenance Id</th>
+        <th>Maintenance Status</th>
+        <th>Engineer Name</th>
+        <th>Maintenance Creation</th>
+        <th>Maintenance Completion</th>
+        <th class="col-issues">Maintenance Issues</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of newMaintenanceCompleted(); let i = index">
+        <td>{{ task.maintenanceId }}</td>
+        <td>{{ task.maintenanceStatus }}</td>
+        <td>{{ task.engineerName }}</td>
+        <td>{{ task.maintenanceCreated }}</td>
+        <td>{{ task.maintenanceCompleted }}</td>
+        <td>{{ task.maintenanceIssues }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="audit-page">
+  <div class="top-card">
+    <h2>Compliance Audits</h2>
+  </div>
+
+  <table class="audit-table">
+    <thead>
+      <tr>
+        <th class="col-regId">Aircraft Id</th>
+        <th class="col-maintenanceId">Maintenance ID</th>
         <th class="col-date">Date</th>
         <th class="col-status">Status</th>
         <th class="col-remarks">Remarks</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let data of compli; let i = index">
+      <tr *ngFor="let data of complianceRecord(); let i = index">
+        <td>{{ data.aircraftId }}</td>
+        <td>{{ data.maintenanceId }}</td>
         <td>{{ data.date }}</td>
         <td>{{ data.status }}</td>
         <td class="remarks-cell">{{ data.remarks }}</td>
@@ -74,46 +89,43 @@
   <div class="showAddSafetyAudit">
     <h2>Add Safety Audit</h2>
 
-    <form (ngSubmit)="submitAudit()">
-      <label>Date</label>
-      <input type="date" name="date" [(ngModel)]="newAudit.date" />
-
-      <label>Status</label>
-      <select name="status" [(ngModel)]="newAudit.status">
-        <option>Compliant</option>
-        <option>Non_Compliant</option>
-      </select>
-
-      <label>Remarks</label>
-      <textarea rows="3" name="remarks" [(ngModel)]="newAudit.remarks"></textarea>
-      <div class="btn-row">
-        <button type="submit">Submit</button>
-        <button class="cancel" (click)="closePopup()">Cancel</button>
+    <form [formGroup]="complianceForm" (ngSubmit)="submitAudit()">
+      <div class="form-group">
+        <label>AircraftId:</label>
+        <input type="text" formControlName="aircraftId" name="aircraftId" id="aircraftId" />
       </div>
-    </form>
-  </div>
-</div>
-<div class="modal-backdrop" *ngIf="isManuHidden">
-  <div class="showAddSafetyAudit">
-    <h2>Manual Audit</h2>
+      <div class="form-group">
+        <label>MaintenanceID:</label>
+        <input
+          type="number"
+          formControlName="maintenanceId"
+          name="maintenanceId"
+          id="maintenanceId"
+        />
+      </div>
+      <div class="form-group">
+        <label>Status:</label>
+        <select id="status" formControlName="status">
+          <option value="Compliant">Compliant</option>
+          <option value="Non-Compliant">Non-Compliant</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Remarks:</label>
+        <textarea
+          rows="3"
+          type="text"
+          formControlName="remarks"
+          name="remarks"
+          id="remarks"
+        ></textarea>
+      </div>
 
-    <p class="warning">⚠ Manual audits override automated logs</p>
-
-    <form (ngSubmit)="submitAudit()">
-      <label>Date</label>
-      <input type="date" name="date" [(ngModel)]="newAudit.date" required />
-
-      <label>Status</label>
-      <select name="status" [(ngModel)]="newAudit.status">
-        <option>Compliant</option>
-        <option>Non_Compliant</option>
-      </select>
-
-      <label>Remarks</label>
-      <textarea rows="3" name="remarks" [(ngModel)]="newAudit.remarks"></textarea>
-      <div class="btn-row">
-        <button type="submit">Submit</button>
-        <button class="cancel" (click)="closePopup()">Cancel</button>
+      <div class="form-action" class="btn-row">
+        <button (click)="closePopup()" class="cancle-btn" type="button">Cancel</button>
+        <button type="submit" [disabled]="!complianceForm.valid" (click)="closePopup()">
+          Submit
+        </button>
       </div>
     </form>
   </div>
