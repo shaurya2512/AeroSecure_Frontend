@@ -30,10 +30,5 @@ export class AircraftService {
   resetFormValues(formValues: FormGroup) {
     return formValues.reset();
   }
-
-  // new added
-  getAircraftForDropdown() {
-    // Using the path you defined in the controller: /api/dropdown-list
-    return this.http.get<any[]>('http://localhost:9090/api/dropdown-list');
-  }
+  
 }
