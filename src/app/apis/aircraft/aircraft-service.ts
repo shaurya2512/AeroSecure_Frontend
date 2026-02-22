@@ -7,9 +7,9 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class AircraftService {
-  private apiUrl = 'http://localhost:9090/admin/registeraircraft';
+  private apiUrl = 'http://localhost:9090/api/registeraircraft';
 
-  private fetchUrl = 'http://localhost:9090/admin/getallaircrafts';
+  private fetchUrl = 'http://localhost:9090/api/getallaircrafts';
 
   constructor(private http: HttpClient) {}
 
@@ -30,6 +30,5 @@ export class AircraftService {
   resetFormValues(formValues: FormGroup) {
     return formValues.reset();
   }
-
   
 }

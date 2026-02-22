@@ -7,6 +7,7 @@ import { AircraftService } from '../aircraft/aircraft-service';
   providedIn: 'root',
 })
 export class FleetService {
+  
   /* Fleet Management Service */
 
   constructor(
@@ -14,7 +15,7 @@ export class FleetService {
     private aircraftService: AircraftService,
   ) {}
 
-  private fleetUrl = 'http://localhost:9090/admin/fleet/sendToMaintenance';
+  private fleetUrl = 'http://localhost:9090/api/fleet/sendToMaintenance';
 
   // Method for Fleet
   sendToMaintenance(fleetData: any): Observable<any> {
@@ -28,11 +29,13 @@ export class FleetService {
       .getAllAircrafts()
       .pipe(map((aircrafts) => aircrafts.find((a) => a.aircraftId === id)));
   }
-  updateAircraftStatus(id: string, newStatus: string) {
-    const aircraft = this.aircraftService.registeredAircrafts.find((a) => a.aircraftId === id);
 
-    if (aircraft) {
-      aircraft.status = newStatus;
-    }
-  }
+
+  updateAircraftStatus(id: string, newStatus: string): Observable<any> {
+  // This matches the @PatchMapping("/api/update-status/{id}") in your controller
+  const url = `http://localhost:9090/api/update-status/${id}`;
+  
+  // We send the status in a Map/Object format to match your @RequestBody Map in Java
+  return this.http.post(url, { status: newStatus });
+}
 }

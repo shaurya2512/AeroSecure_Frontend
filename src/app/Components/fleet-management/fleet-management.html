@@ -129,12 +129,13 @@
             <div class="form-row">
               <label>Status</label>
 
-              <select class="form-control" [value]="aircraftDetails().status">
-                <option value="ACTIVE">ACTIVE</option>
+              <select class="form-control" [(ngModel)]="selectedStatus" name="statusDropdown">
+                
+                <option *ngIf="maintenanceRequired === 'no'" value="ACTIVE">ACTIVE</option>
+                <option *ngIf="maintenanceRequired === 'no'" value="RETIRED">RETIRED</option>
 
-                <option value="UNDER_MAINTENANCE">UNDER_MAINTENANCE</option>
+                <option *ngIf="maintenanceRequired === 'yes'" value="UNDER_MAINTENANCE">UNDER_MAINTENANCE</option>
 
-                <option value="RETIRED">RETIRED</option>
               </select>
             </div>
 
@@ -149,6 +150,7 @@
                     name="maintenance"
                     value="yes"
                     [(ngModel)]="maintenanceRequired"
+                    (change)="selectedStatus = 'UNDER_MAINTENANCE'"
                   />
                   Yes
                 </label>
@@ -160,6 +162,7 @@
                     name="maintenance"
                     value="no"
                     [(ngModel)]="maintenanceRequired"
+                    (change)="onNoSelected()"
                   />
                   No
                 </label>
@@ -217,6 +220,8 @@
                 <textarea
                   class="form-control textarea"
                   placeholder="Enter inspection details..."
+                  [(ngModel)]="remarks"
+                  name=""inspectionRemarks
                 ></textarea>
               </div>
             </div>
@@ -228,7 +233,7 @@
             </div>
           </div>
 
-          <div class="toast" *ngIf="showToast">Aircraft sent to maintenance!</div>
+          <div class="toast" *ngIf="showToast()">{{toastMessage()}}</div> 
         </form>
       </div>
     </div>

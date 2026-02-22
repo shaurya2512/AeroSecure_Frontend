@@ -1,12 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { AircraftService } from '../../apis/aircraft/aircraft-service';
+
+//prime ng imports
+import { InputTextModule } from 'primeng/inputtext';
+
 @Component({
   selector: 'app-aircraft-registration',
-  imports: [ReactiveFormsModule, CommonModule, RouterLink],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink, InputTextModule],
   templateUrl: './aircraft-registration.html',
   styleUrl: './aircraft-registration.scss',
 })
@@ -18,14 +22,25 @@ export class AircraftRegistration {
 recentlyRegistered = signal<any[]>([]);
   showToast: boolean = false;
 
+ 
+  searchQuery = signal<string>(''); //signal for the search text bar of the primeng
+
+  filteredAircrafts = computed(() => {
+    const query = this.searchQuery().toLowerCase().trim();
+    if (!query) return this.recentlyRegistered();
+
+    return this.recentlyRegistered().filter(ac => 
+      ac.aircraftId.toLowerCase().includes(query)
+    );
+  });
+
   constructor( private aircraftService : AircraftService) {}
 
   ngOnInit(): void {
     this.AircraftsRegistered = new FormGroup({
       aircraftId: new FormControl('', [
         Validators.required,
-        Validators.minLength(5),
-        Validators.maxLength(10),
+        Validators.pattern('^[A-Z][0-9]{4}$')
       ]),
 
       aircraftModel: new FormControl('', [Validators.required]),
@@ -41,6 +56,16 @@ recentlyRegistered = signal<any[]>([]);
    this.fetchAircrafts();
   }
 
+ 
+ 
+ 
+ 
+  //This method will updated the searched aircraft signal as the user types
+
+  onSearchChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.searchQuery.set(input.value);
+  }
 
 
 fetchAircrafts() {
