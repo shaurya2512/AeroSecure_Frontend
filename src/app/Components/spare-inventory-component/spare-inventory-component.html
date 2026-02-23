@@ -1,0 +1,207 @@
+<div class="container">
+  <div class="header">
+    <h2>Spare Parts Inventory & Procurement Module</h2>
+  </div>
+
+  <div class="features">
+    <button
+      class="card"
+      [ngClass]="showInventoryColorChange === 'black' ? 'status-active' : 'status-notActive'"
+      (click)="toggleView('inventory')"
+    >
+      Manage Inventory
+    </button>
+
+    <button
+      class="card"
+      [ngClass]="showProcurementColorChange === 'black' ? 'status-active' : 'status-notActive'"
+      (click)="toggleView('procurement')"
+    >
+      Procurement
+    </button>
+
+    <button
+      class="card"
+      [ngClass]="showDirectoryColorChange === 'black' ? 'status-active' : 'status-notActive'"
+      (click)="toggleView('directory')"
+    >
+      Supplier Directory
+    </button>
+  </div>
+</div>
+
+<div *ngIf="showProcurementTable" style="margin-top: 10px">
+  <table width="100%">
+    <thead>
+      <tr>
+        <th>Aircraft Id</th>
+        <th>Maintenance Id</th>
+        <th>Issue Area</th>
+        <th>Required Part</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody class="table-action">
+      <tr *ngFor="let item of requiredPartsData()">
+        <td>{{ item.aircraftId }}</td>
+        <td>{{ item.maintenanceId }}</td>
+        <td>{{ item.issueArea }}</td>
+        <td>{{ item.requiredPart }}</td>
+        <td>
+          <button
+            (click)="openAcceptPopup(item)"
+            class="btn-main"
+            [disabled]="isButtonDisabled(item.maintenanceStatus)"
+            [ngStyle]="{
+              opacity: isButtonDisabled(item.maintenanceStatus) ? '0.5' : '1',
+              cursor: isButtonDisabled(item.maintenanceStatus) ? 'not-allowed' : 'pointer',
+            }"
+          >
+            {{ getButtonText(item.maintenanceStatus) }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="modal-overlay" *ngIf="showAcceptModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Confirm Procurement Request</h3>
+        <button class="close-btn" (click)="closeModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p>
+          Confirming request for Aircraft: <strong>{{ selectedPart?.aircraftId }}</strong>
+        </p>
+
+        <label>Required Parts List</label>
+        <textarea
+          rows="3"
+          style="
+            width: 100%;
+            height: max-content;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background-color: #f9fafb;
+          "
+          readonly
+          >{{ selectedPart?.requiredPart }}</textarea
+        >
+
+        <form [formGroup]="procurementActionForm">
+          <div
+            style="
+              margin-top: 15px;
+              margin-bottom: 15px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            <input
+              type="checkbox"
+              formControlName="isPartsAvailable"
+              id="partsCheck"
+              style="width: auto; margin: 0; transform: scale(1.2)"
+            />
+            <label for="partsCheck" style="margin: 0; cursor: pointer">Parts Available?</label>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">Cancel</button>
+        <button
+          class="btn-primary"
+          (click)="confirmProcurement()"
+          [disabled]="procurementActionForm.invalid"
+        >
+          Submit Confirmation
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<br />
+
+<div *ngIf="showDirectoryTable" class="table-wrap">
+  <table class="spares">
+    <thead>
+      <tr>
+        <th>Photo</th>
+        <th>Part ID</th>
+        <th>Part Name</th>
+        <th>Brand</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of parts">
+        <td class="photo">
+          <img [src]="p.photo" [alt]="p.name" />
+        </td>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.brand }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h3>Spare Parts Inventory List</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Part ID</th>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Supplier</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (data of inventoryData(); track $index) {
+        <tr>
+          <td>{{ data.partId }}</td>
+          <td>{{ data.partName }}</td>
+          <td>{{ data.partQuantity }}</td>
+          <td>{{ data.stockStatus }}</td>
+          <td>{{ data.supplierName }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">No data found</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <div class="table-pagination">
+    <button class="btn-nav" type="button" (click)="previousPage()" [disabled]="pageNumber === 0">
+      Previous
+    </button>
+    <button class="btn-nav" type="button" (click)="nextPage()">Next</button>
+  </div>
+</div>
+
+<div class="bottom">
+  <div *ngIf="showInventoryTable" class="form input">
+    <h3>Add New Spare Part</h3>
+    <form [formGroup]="inventoryForm" (ngSubmit)="submitData()">
+      <input type="text" formControlName="partName" placeholder="Part Name" />
+      <input type="number" formControlName="partQuantity" placeholder="Quantity" />
+
+      <select formControlName="stockStatus">
+        <option value="" disabled selected>Select Stock Status</option>
+        <option value="low stock">Low Stock</option>
+        <option value="in stock">In Stock</option>
+        <option value="no stock">No Stock</option>
+      </select>
+
+      <input type="text" formControlName="supplierName" placeholder="Supplier Name" />
+      <button type="submit" [disabled]="inventoryForm.invalid">Add to Inventory</button>
+    </form>
+  </div>
+</div>

@@ -64,4 +64,4 @@ export class KpiCards implements OnInit {
       },
     });
   }
-}
+
