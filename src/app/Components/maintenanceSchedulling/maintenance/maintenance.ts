@@ -32,15 +32,45 @@ export class Maintenance implements OnInit {
       },
     });
   }
+
   // dataValue = this.maintenanceScheduleDeatil;
 
   toggleState = () => {
     return this.maintenanceScheduleService.getToggleState();
   };
 
-  id = signal<string>('');
-  show = signal<string>('');
+  //updateting the maintenanceScheduleDetail when the new maintenance is assign
+  maintenanceUpdate = signal<boolean>(false);
+  updateMaintenanceDetail(bolValue: boolean) {
+    this.maintenanceUpdate.set(bolValue);
+    if (bolValue === true) {
+      setTimeout(() => {
+        this.maintenanceScheduleService.getMaintenanceTasks().subscribe({
+          next: (data) => {
+            this.maintenanceScheduleDetail.set(data);
+          },
+          error: (err) => console.error('Error refreshing tasks', err),
+        });
+      }, 300);
+    }
+  }
 
+  showValue = signal<boolean>(true);
+  receivedValued(bolValue: boolean) {
+    this.showValue.set(bolValue);
+    if (this.showValue() === false) {
+      setTimeout(() => {
+        this.maintenanceScheduleService.getNewTask().subscribe({
+          next: (data) => {
+            this.newFleetTask.set(data);
+          },
+          error: (err) => console.error('Error refreshing tasks', err),
+        });
+      }, 300);
+    }
+  }
+
+  id = signal<string>('');
   receivedata(num: string) {
     this.id.set(num);
     this.maintenanceScheduleService.getFilterData(this.id()).subscribe({

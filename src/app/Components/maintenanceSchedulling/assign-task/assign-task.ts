@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormControl,
@@ -9,6 +9,7 @@ import {
 } from '@angular/forms';
 import { EngineerData } from '../engineerData.model';
 import { MaintenanceService } from '../../../apis/maintenance/maintenance-service';
+import { NewFleetTask } from '../newFleetTask.model';
 
 @Component({
   selector: 'app-assign-task',
@@ -22,6 +23,7 @@ export class AssignTask implements OnInit {
   primary = 'primary';
   taskData: any;
   engineerData = signal<EngineerData[]>([]);
+  fleetDetail = signal<NewFleetTask[]>([]);
 
   ngOnInit() {
     this.maintenanceDetailService.getEngineersData().subscribe({
@@ -29,16 +31,30 @@ export class AssignTask implements OnInit {
         this.engineerData.set(data);
       },
     });
+
+    this.maintenanceDetailService.getNewTask().subscribe({
+      next: (data) => {
+        this.fleetDetail.set(data);
+      },
+    });
   }
 
   maintenanceForm = new FormGroup({
     maintenanceScheduleDate: new FormControl('', Validators.required),
     maintenanceStatus: new FormControl('', Validators.required),
-    fleet_id: new FormControl('', Validators.required),
-    engineer_id: new FormControl('', Validators.required),
+    fleetID: new FormControl('', Validators.required),
+    engineerId: new FormControl('', Validators.required),
   });
 
+  @Output() newmessage = new EventEmitter<boolean>();
+  showValue: boolean = true;
+
+  @Output() updateMessage = new EventEmitter<boolean>();
+  maintenanceUpdate: boolean = false;
+
   toggelState() {
+    this.showValue = !this.showValue;
+    this.newmessage.emit(this.showValue);
     this.maintenanceDetailService.toggleState();
   }
 
@@ -50,5 +66,8 @@ export class AssignTask implements OnInit {
     });
     this.maintenanceForm.reset();
     this.taskData = [];
+
+    this.maintenanceUpdate = !this.maintenanceUpdate;
+    this.updateMessage.emit(this.maintenanceUpdate);
   }
 }

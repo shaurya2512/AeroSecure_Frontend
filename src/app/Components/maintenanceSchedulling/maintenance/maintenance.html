@@ -47,7 +47,7 @@
             <td
               [ngClass]="{
                 'status-active': data.maintenanceStatus === 'In-progress',
-                'status-pending': data.maintenanceStatus === 'planned',
+                'status-pending': data.maintenanceStatus === 'Planned',
                 'status-completed': data.maintenanceStatus === 'completed',
               }"
             >
@@ -72,7 +72,10 @@
   >
     <div class="opacity-div"></div>
     <div class="assign-task-div">
-      <app-assign-task></app-assign-task>
+      <app-assign-task
+        (newmessage)="receivedValued($event)"
+        (updateMessage)="updateMaintenanceDetail($event)"
+      ></app-assign-task>
     </div>
   </div>
 </div>

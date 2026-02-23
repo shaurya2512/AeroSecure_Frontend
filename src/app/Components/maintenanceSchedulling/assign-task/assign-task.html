@@ -3,7 +3,7 @@
   <form [formGroup]="maintenanceForm" (ngSubmit)="submit()">
     <div class="form-group">
       <label>Fleet Id:</label>
-      <input type="number" formControlName="fleet_id" name="fleet_id" id="fleet_id" />
+      <input type="number" formControlName="fleetID" name="fleet_id" id="fleet_id" />
     </div>
     <div class="form-group">
       <label>Issue Area:</label>
@@ -24,7 +24,7 @@
     </div>
     <div class="form-group">
       <label>Assign Engineer Id:</label>
-      <select id="engineer" formControlName="engineer_id">
+      <select id="engineer" formControlName="engineerId">
         <option value="" disabled selected>-- Select an Engineer --</option>
 
         @for (engineer of engineerData(); track $index) {
