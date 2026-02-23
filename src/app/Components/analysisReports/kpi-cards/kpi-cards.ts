@@ -52,18 +52,16 @@ export class KpiCards implements OnInit {
   fetchAnalytics(aircraftId: string) {
     console.log('Fetching live analytics for:', aircraftId);
 
-    this.http.get<any>(`http://localhost:9090/api/analytics/summary/${aircraftId}`)
-      .subscribe({
-        next: (data) => {
-          // Mapping backend JSON to our UI cards
-          this.kpis[0].value = data.downtime;   // Updates Downtime
-          this.kpis[1].value = data.mtbf;       // Updates MTBF
-          this.kpis[2].value = data.compliance; // Updates Compliance Score
-        },
-        error: (err) => {
-          console.error('Error fetching analytics:', err);
-        }
-      });
-  }
+    this.http.get<any>(`http://localhost:9090/api/analytics/summary/${aircraftId}`).subscribe({
+      next: (data) => {
+        // Mapping backend JSON to our UI cards
+        this.kpis[0].value = data.downtime; // Updates Downtime
+        this.kpis[1].value = data.mtbf; // Updates MTBF
+        this.kpis[2].value = data.compliance; // Updates Compliance Score
+      },
+      error: (err) => {
+        console.error('Error fetching analytics:', err);
+      },
+    });
   }
 

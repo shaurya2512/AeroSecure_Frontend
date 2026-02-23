@@ -40,12 +40,10 @@
     </div>
     <div class="form-group">
       <label>Schedule Status:</label>
-      <input
-        type="text"
-        formControlName="maintenanceStatus"
-        name="maintenanceStatus"
-        id="maintenanceStatus"
-      />
+      <select name="schedule_status" id="schedule_status" formControlName="maintenanceStatus">
+        <option value="" disabled selected>-- Select Status --</option>
+        <option value="Planned">Planned</option>
+      </select>
     </div>
     <div class="form-action">
       <button (click)="toggelState()" class="cancle-btn" type="button">Cancel</button>
