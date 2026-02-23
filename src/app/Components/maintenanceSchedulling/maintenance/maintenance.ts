@@ -20,7 +20,7 @@ export class Maintenance implements OnInit {
   // value: any;
 
   ngOnInit() {
-    this.maintenanceScheduleService.getMaintenanceTasks(0, 1).subscribe({
+    this.maintenanceScheduleService.getMaintenanceTasks(this.pageNumber, this.pageSize).subscribe({
       next: (data) => {
         this.maintenanceScheduleDetail.set(data.content);
       },
@@ -45,12 +45,14 @@ export class Maintenance implements OnInit {
     this.maintenanceUpdate.set(bolValue);
     if (bolValue === true) {
       setTimeout(() => {
-        this.maintenanceScheduleService.getMaintenanceTasks(0, 1).subscribe({
-          next: (data) => {
-            this.maintenanceScheduleDetail.set(data.content);
-          },
-          error: (err) => console.error('Error refreshing tasks', err),
-        });
+        this.maintenanceScheduleService
+          .getMaintenanceTasks(this.pageNumber, this.pageSize)
+          .subscribe({
+            next: (data) => {
+              this.maintenanceScheduleDetail.set(data.content);
+            },
+            error: (err) => console.error('Error refreshing tasks', err),
+          });
       }, 300);
     }
   }
