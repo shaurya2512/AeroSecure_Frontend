@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, computed, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SelectModule } from 'primeng/select'; // The updated import
 import { HttpClient } from '@angular/common/http';
@@ -20,15 +20,21 @@ export class KpiCards implements OnInit {
 
   aircraftOptions: any[] = [];
   selectedAircraft: any = null;
+  overallAverageDownTime = signal<any>('');
 
-  kpis = [
-    { title: 'Downtime', value: '0 hrs', color: 'blue' },
-    { title: 'MTBF', value: '0 hrs', color: 'green' },
-    { title: 'Compliance Score', value: '0%', color: 'yellow' },
-  ];
+  downtime = signal<string>('0 hrs');
+  mtbf = signal<string>('0 hrs');
+  compliance = signal<string>('0%');
+
+  kpis = computed(() => [
+    { title: 'Downtime', value: this.downtime(), color: 'blue' },
+    { title: 'MTBF', value: this.mtbf(), color: 'green' },
+    { title: 'Compliance Score', value: this.compliance(), color: 'yellow' },
+  ]);
 
   ngOnInit() {
     this.loadAircraftList();
+    this.fetchOverallAverageDownTime();
   }
 
   loadAircraftList() {
@@ -51,19 +57,32 @@ export class KpiCards implements OnInit {
 
   fetchAnalytics(aircraftId: string) {
     console.log('Fetching live analytics for:', aircraftId);
-
-    this.http.get<any>(`http://localhost:9090/api/analytics/summary/${aircraftId}`)
-      .subscribe({
+    setTimeout(() => {
+      this.analyticService.getKpiData(this.selectedAircraft.value).subscribe({
         next: (data) => {
-          // Mapping backend JSON to our UI cards
-          this.kpis[0].value = data.downtime;   // Updates Downtime
-          this.kpis[1].value = data.mtbf;       // Updates MTBF
-          this.kpis[2].value = data.compliance; // Updates Compliance Score
+          this.downtime.set(data.downtime || '0 hrs');
+          this.mtbf.set(data.mtbf || '0 hrs');
+          this.compliance.set(data.compliance || '0 %');
         },
         error: (err) => {
           console.error('Error fetching analytics:', err);
-        }
+        },
       });
+    });
   }
+
+  fetchOverallAverageDownTime() {
+    this.analyticService.getOverallAverageDownTime().subscribe({
+      next: (rawData: string) => {
+        const cleanValue = rawData.replace('{downtime : =', '').replace('}', '').trim();
+
+        console.log('cleaned data:', cleanValue);
+
+        this.downtime.set(cleanValue);
+        this.mtbf.set('0 hrs');
+        this.compliance.set('0 %');
+      },
+      error: (err) => console.error('Fetch error:', err),
+    });
   }
 }
