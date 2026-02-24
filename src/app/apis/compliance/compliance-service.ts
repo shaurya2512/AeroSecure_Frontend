@@ -7,22 +7,18 @@ import { Observable } from 'rxjs';
 })
 export class ComplianceService {
   private http = inject(HttpClient);
-
   private url = 'http://localhost:9090/api';
 
   public newMaintenance: any[] = [];
 
-  // Get New Maintenance Data
   getNewMaintenance(): Observable<any[]> {
     return this.http.get<any[]>(`${this.url}/newMaintenance`);
   }
 
-  // Get Compliance Record
-  getComplianceRecord(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.url}/getAllCompliance`);
+  getComplianceRecord(pageNo: number = 0, pageSize: number = 8): Observable<any> {
+    return this.http.get<any>(`${this.url}/getAllCompliance?pageNo=${pageNo}&pageSize=${pageSize}`);
   }
 
-  // Create Compliance
   addCompliance(data: any): Observable<any> {
     return this.http.post(`${this.url}/create`, data, { responseType: 'text' });
   }

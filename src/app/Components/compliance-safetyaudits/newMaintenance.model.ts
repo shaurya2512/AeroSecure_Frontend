@@ -1,8 +1,8 @@
 export interface NewComplianceRecord {
+  aircraftId: string;
   maintenanceId: number;
-  maintenanceStatus: string;
+  engineerId: number;
   engineerName: string;
   maintenanceIssues: string;
-  maintenanceCreated: Date;
-  maintenanceCompleted: Date;
+  partsAssigned: string;
 }
