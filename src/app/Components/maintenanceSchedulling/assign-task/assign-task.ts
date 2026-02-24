@@ -44,6 +44,7 @@ export class AssignTask implements OnInit {
     maintenanceStatus: new FormControl('', Validators.required),
     fleetID: new FormControl('', Validators.required),
     engineerId: new FormControl('', Validators.required),
+    requiredPart: new FormControl('', Validators.required),
   });
 
   @Output() newmessage = new EventEmitter<boolean>();

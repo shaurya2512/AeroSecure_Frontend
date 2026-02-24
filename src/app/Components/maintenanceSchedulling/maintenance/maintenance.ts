@@ -20,9 +20,9 @@ export class Maintenance implements OnInit {
   // value: any;
 
   ngOnInit() {
-    this.maintenanceScheduleService.getMaintenanceTasks().subscribe({
+    this.maintenanceScheduleService.getMaintenanceTasks(this.pageNumber, this.pageSize).subscribe({
       next: (data) => {
-        this.maintenanceScheduleDetail.set(data);
+        this.maintenanceScheduleDetail.set(data.content);
       },
     });
 
@@ -45,12 +45,14 @@ export class Maintenance implements OnInit {
     this.maintenanceUpdate.set(bolValue);
     if (bolValue === true) {
       setTimeout(() => {
-        this.maintenanceScheduleService.getMaintenanceTasks().subscribe({
-          next: (data) => {
-            this.maintenanceScheduleDetail.set(data);
-          },
-          error: (err) => console.error('Error refreshing tasks', err),
-        });
+        this.maintenanceScheduleService
+          .getMaintenanceTasks(this.pageNumber, this.pageSize)
+          .subscribe({
+            next: (data) => {
+              this.maintenanceScheduleDetail.set(data.content);
+            },
+            error: (err) => console.error('Error refreshing tasks', err),
+          });
       }, 300);
     }
   }
@@ -78,5 +80,36 @@ export class Maintenance implements OnInit {
         this.maintenanceScheduleDetail.set(data);
       },
     });
+  }
+
+  //next and previous page function
+  pageNumber: number = 0;
+  pageSize: number = 4;
+  nextpage() {
+    this.pageNumber++;
+    setTimeout(() => {
+      this.maintenanceScheduleService
+        .getMaintenanceTasks(this.pageNumber, this.pageSize)
+        .subscribe({
+          next: (data) => {
+            this.maintenanceScheduleDetail.set(data.content);
+          },
+          error: (err) => console.error('Error refreshing tasks', err),
+        });
+    }, 300);
+  }
+
+  previousPage() {
+    this.pageNumber--;
+    setTimeout(() => {
+      this.maintenanceScheduleService
+        .getMaintenanceTasks(this.pageNumber, this.pageSize)
+        .subscribe({
+          next: (data) => {
+            this.maintenanceScheduleDetail.set(data.content);
+          },
+          error: (err) => console.error('Error refreshing tasks', err),
+        });
+    }, 300);
   }
 }

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { MaintenanceRecord } from '../../Components/maintenanceSchedulling/maintenance.model';
 import { EngineerData } from '../../Components/maintenanceSchedulling/engineerData.model';
 import { NewFleetTask } from '../../Components/maintenanceSchedulling/newFleetTask.model';
+import { PageResponse } from '../../Components/maintenanceSchedulling/maintenancePage.model';
 
 @Injectable({
   providedIn: 'root',
@@ -34,8 +35,9 @@ export class MaintenanceService {
   }
 
   //for getting data from the database
-  getMaintenanceTasks(): Observable<MaintenanceRecord[]> {
-    return this.http.get<MaintenanceRecord[]>(this.getMaintenanceDataUrl);
+  getMaintenanceTasks(page: number, size: number): Observable<PageResponse<MaintenanceRecord>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<PageResponse<MaintenanceRecord>>(this.getMaintenanceDataUrl, { params });
   }
 
   //for posting data to the database

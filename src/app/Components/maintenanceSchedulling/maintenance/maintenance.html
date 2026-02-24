@@ -46,9 +46,9 @@
             <td>{{ data.maintenanceScheduleDate }}</td>
             <td
               [ngClass]="{
-                'status-active': data.maintenanceStatus === 'In-progress',
-                'status-pending': data.maintenanceStatus === 'Planned',
-                'status-completed': data.maintenanceStatus === 'completed',
+                'status-active': data.maintenanceStatus === 'IN-PROGRESS',
+                'status-pending': data.maintenanceStatus === 'PLANNED',
+                'status-completed': data.maintenanceStatus === 'COMPLETED',
               }"
             >
               {{ data.maintenanceStatus }}
@@ -61,6 +61,10 @@
         }
       </tbody>
     </table>
+    <div class="pagebtn">
+      <button type="button" (click)="previousPage()">prev</button>
+      <button type="button" (click)="nextpage()">next</button>
+    </div>
 
     <!-- <div>{{ maintenanceScheduleDeatil | json }}</div> -->
   </div>
