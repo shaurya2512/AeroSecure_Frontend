@@ -57,6 +57,7 @@ export class Maintenance implements OnInit {
     }
   }
 
+  //update the new fleet task
   showValue = signal<boolean>(true);
   receivedValued(bolValue: boolean) {
     this.showValue.set(bolValue);
@@ -72,6 +73,7 @@ export class Maintenance implements OnInit {
     }
   }
 
+  //filtering maintenanceSchedule detail with id
   id = signal<string>('');
   receivedata(num: string) {
     this.id.set(num);

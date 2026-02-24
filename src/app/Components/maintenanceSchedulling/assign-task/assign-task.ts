@@ -57,6 +57,7 @@ export class AssignTask implements OnInit {
     this.showValue = !this.showValue;
     this.newmessage.emit(this.showValue);
     this.maintenanceDetailService.toggleState();
+    this.showValue = !this.showValue;
   }
 
   submit() {
@@ -70,5 +71,7 @@ export class AssignTask implements OnInit {
 
     this.maintenanceUpdate = !this.maintenanceUpdate;
     this.updateMessage.emit(this.maintenanceUpdate);
+    this.maintenanceUpdate = !this.maintenanceUpdate;
+    console.log('maintenancevalue:', this.maintenanceUpdate);
   }
 }

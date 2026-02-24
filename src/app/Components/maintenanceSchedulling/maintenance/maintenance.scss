@@ -58,9 +58,9 @@
 .maintenance-table .status-active {
   font-weight: 540;
   text-transform: uppercase;
-  color: #27ae60;
+  color: rgb(87, 178, 230);
   z-index: 15px;
-  text-shadow: 0 0 1px #27ae60;
+  text-shadow: 0 0 1px #27aeac;
 }
 
 .maintenance-table .status-pending {
@@ -71,7 +71,7 @@
 }
 
 .maintenance-table .status-completed {
-  color: #3c9de7;
+  color: #27ae60;
   font-weight: 540;
   text-transform: uppercase;
   z-index: 15px;
