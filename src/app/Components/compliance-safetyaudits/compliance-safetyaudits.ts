@@ -10,6 +10,7 @@ import {
   Validators,
   ReactiveFormsModule,
 } from '@angular/forms';
+
 @Component({
   selector: 'app-compliance-safetyaudits',
   imports: [CommonModule, FormsModule, ReactiveFormsModule],
@@ -28,25 +29,43 @@ export class ComplianceSafetyaudits {
   totalCr: number = 0;
   compliancePercent: string = '0%';
 
+  currentPage = signal<number>(0);
+  totalPages = signal<number>(0);
+  pageSize: number = 8;
+
+  complianceForm = new FormGroup({
+    aircraftId: new FormControl('', Validators.required),
+    maintenanceId: new FormControl('', Validators.required),
+    status: new FormControl('', Validators.required),
+    remarks: new FormControl('', Validators.required),
+  });
+
+  data: any;
+  isHidden = false;
+
   ngOnInit() {
-    this.complianceService.getComplianceRecord().subscribe({
-      next: (data) => {
-        this.complianceRecord.set(data);
+    this.loadData();
+  }
+
+  loadData() {
+    this.complianceService.getComplianceRecord(this.currentPage(), this.pageSize).subscribe({
+      next: (response) => {
+        this.complianceRecord.set(response.content);
+        this.totalPages.set(response.totalPages);
+      },
+      error: (err) => {
+        console.error('API Error: ', err);
       },
     });
 
     this.complianceService.getNewMaintenance().subscribe({
-      next: (data) => {
-        this.newMaintenanceCompleted.set(data);
-      },
+      next: (data) => this.newMaintenanceCompleted.set(data),
     });
 
     this.complianceService.getStatsCompliance().subscribe({
       next: (data: any) => {
         this.statsCompliance.set(data);
-
         this.totalAudits = data.totalCount || 0;
-
         this.totalCr = data.countByStatus['Compliant'] || 0;
         this.totalNc = data.countByStatus['Non-Compliant'] || 0;
 
@@ -60,18 +79,18 @@ export class ComplianceSafetyaudits {
     });
   }
 
-  complianceForm = new FormGroup({
-    aircraftId: new FormControl('', Validators.required),
-    maintenanceId: new FormControl('', Validators.required),
-    status: new FormControl('', Validators.required),
-    remarks: new FormControl('', Validators.required),
-  });
+  goToNextPage() {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.update((page) => page + 1);
+      this.loadData();
+    }
+  }
 
-  data: any;
-
-  isHidden = false;
-  showToggle() {
-    this.isHidden = true;
+  goToPreviousPage() {
+    if (this.currentPage() > 0) {
+      this.currentPage.update((page) => page - 1);
+      this.loadData();
+    }
   }
 
   closePopup() {
@@ -79,49 +98,37 @@ export class ComplianceSafetyaudits {
   }
 
   submitAudit() {
-    this.data = this.complianceForm.value;
+    this.data = this.complianceForm.getRawValue();
+
     this.complianceService.addCompliance(this.data).subscribe({
       next: (response) => console.log('Success!', response),
       error: (err) => console.log('Oops!', err),
     });
+
     setTimeout(() => {
-      this.complianceService.getComplianceRecord().subscribe({
-        next: (data) => {
-          this.complianceRecord.set(data);
-        },
-      });
-
-      this.complianceService.getNewMaintenance().subscribe({
-        next: (data) => {
-          this.newMaintenanceCompleted.set(data);
-        },
-      });
-
-      this.complianceService.getStatsCompliance().subscribe({
-        next: (data: any) => {
-          this.statsCompliance.set(data);
-
-          this.totalAudits = data.totalCount || 0;
-
-          this.totalCr = data.countByStatus['Compliant'] || 0;
-          this.totalNc = data.countByStatus['Non-Compliant'] || 0;
-
-          if (this.totalAudits > 0) {
-            const percent = Math.round((this.totalCr / this.totalAudits) * 100);
-            this.compliancePercent = `${percent}%`;
-          } else {
-            this.compliancePercent = '0%';
-          }
-        },
-      });
+      this.currentPage.set(0);
+      this.loadData();
     }, 300);
+
     this.complianceForm.reset();
     this.data = [];
   }
 
-  maintenanceID = 'MAINT-001';
-  aircraftId = 'A320-NEO';
-  isActive = 'active';
-  dateOfAudit = '24 Apr 2025';
-  isCompliant = 'compliant';
+  showToggle(selectedTask?: any) {
+    this.isHidden = true;
+
+    if (selectedTask) {
+      this.complianceForm.patchValue({
+        aircraftId: selectedTask.aircraftId,
+        maintenanceId: selectedTask.maintenanceId,
+      });
+
+      this.complianceForm.get('aircraftId')?.disable();
+      this.complianceForm.get('maintenanceId')?.disable();
+    } else {
+      this.complianceForm.reset();
+      this.complianceForm.get('aircraftId')?.enable();
+      this.complianceForm.get('maintenanceId')?.enable();
+    }
+  }
 }

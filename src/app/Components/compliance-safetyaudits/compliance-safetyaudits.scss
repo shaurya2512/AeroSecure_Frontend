@@ -11,6 +11,18 @@
   h2 {
     margin-left: 20px;
   }
+
+  .pdf-btn {
+    margin-right: 20px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: flex;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
   button {
     margin-right: 20px;
     padding: 9px 24px;
@@ -74,14 +86,20 @@
 
 .audit-page {
   z-index: 1;
-
   height: calc(85vh - 10vh - 80px);
   box-shadow: 0px 0px 1px $text-dark;
   padding: 8px 12px;
   background: white;
   margin: 20px;
 
+  overflow-y: auto;
+  overflow-x: auto;
+
+  display: flex;
+  flex-direction: column;
+
   .top-card {
+    margin-top: 4px;
     display: flex;
     justify-content: space-between;
 
@@ -99,19 +117,51 @@
     margin-top: 14px;
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 15px;
+    th,
+    td {
+      white-space: nowrap;
+    }
+
+    .action-cell {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      background-color: transparent;
+      color: #0056b3;
+      border: 1.5px solid #0056b3;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: #0056b3;
+        color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+    }
   }
 
   .audit-table thead th {
     text-align: left;
-    padding: 14px;
+    padding: 12px;
     background-color: #f5f7fa;
     color: #333;
     font-weight: 600;
     border-bottom: 1px solid #ddd;
   }
+
   .audit-table tbody td {
-    padding: 14px;
+    padding: 12px;
     vertical-align: top;
     border-bottom: 1px solid #eee;
   }
@@ -124,38 +174,112 @@
   .audit-table tbody tr:hover {
     background-color: #eef4ff;
   }
+
+  .audit-table thead tr th.col-action {
+    text-align: center;
+  }
+
+  .col-all {
+    width: 16%;
+  }
+
   .col-regId {
-    width: 60px;
+    width: 17%;
   }
 
   .col-maintenanceId {
-    width: 60px;
+    width: 17%;
   }
 
   .col-date {
-    width: 100px;
+    width: 17%;
   }
 
   .col-status {
-    width: 100px;
+    width: 17%;
+  }
+
+  .col-remarks {
+    width: 32%;
   }
 
   .col-inspector {
     width: 150px;
   }
 
-  .col-remarks {
-    width: 45%;
+  .col-action {
+    width: 20%;
+    text-align: center;
   }
 
   .col-issues {
-    width: 30%;
+    width: auto;
+    white-space: normal !important;
   }
 
   .remarks-cell {
-    white-space: normal;
+    white-space: normal !important;
     line-height: 1.5;
     color: #444;
+  }
+
+  .pagination-controls {
+    margin-top: auto;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 15px 10px;
+    gap: 15px;
+
+    button {
+      padding: 8px 16px;
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background-color: #004494;
+      }
+
+      &:disabled {
+        background-color: #cccccc;
+        color: #666666;
+        cursor: not-allowed;
+      }
+    }
+
+    span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #333;
+    }
+  }
+
+  .no-data-message {
+    text-align: center;
+    padding: 40px !important;
+    border-bottom: none !important;
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #888;
+
+      p {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+    }
   }
 }
 
