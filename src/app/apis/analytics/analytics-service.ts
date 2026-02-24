@@ -27,4 +27,8 @@ export class AnalyticsService {
   getOverallAverageDownTime(): Observable<string> {
     return this.http.get(this.overallAvgUrl, { responseType: 'text' });
   }
+
+  getFleetChartData(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/fleet-chart-data`);
+  }
 }

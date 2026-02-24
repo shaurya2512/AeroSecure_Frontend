@@ -1,5 +1,5 @@
 <div class="analytics-header">
-  <h3>Select Aircraft to View Reports</h3>
+  <h3 class="heading-text">Select Aircraft to View Reports</h3>
 
   <p-select
     [options]="aircraftOptions"
@@ -17,4 +17,20 @@
     <div class="kpi-value">{{ kpi.value }}</div>
     <div class="kpi-title">{{ kpi.title }}</div>
   </div>
+</div>
+
+
+
+<div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+  
+  <div style="flex: 1; min-width: 400px; background: #1a1a1a; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,.3);">
+    <h3 style="margin-top: 0; color: #ffffff;">Fleet Downtime Comparison</h3>
+    <p-chart type="line" [data]="fleetDowntimeData()" [options]="fleetDowntimeOptions()" height="350px"></p-chart>
+  </div>
+
+  <div style="flex: 1; min-width: 400px; background: #1a1a1a; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,.3);">
+    <h3 style="margin-top: 0; color: #ffffff;">Fleet MTBF Comparison</h3>
+    <p-chart type="bar" [data]="fleetMtbfData()" [options]="fleetMtbfOptions()" height="350px"></p-chart>
+  </div>
+
 </div>
