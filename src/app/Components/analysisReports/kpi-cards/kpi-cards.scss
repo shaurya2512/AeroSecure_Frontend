@@ -3,6 +3,9 @@
   gap: 20px;
   margin: 20px;
 }
+.heading-text {
+  color: aliceblue;
+}
 
 .kpi-cards {
   flex: 1;
@@ -63,3 +66,50 @@
   display: flex !important;
   align-items: center !important;
 }
+
+/* --- Dark Theme Overrides for PrimeNG Select --- */
+::ng-deep {
+  /* 1. The main input box (before clicking) */
+  .p-select {
+    background-color: #1a1a1a !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px;
+  }
+
+  /* The text and placeholder inside the input box */
+  .p-select .p-select-label,
+  .p-select .p-select-label.p-placeholder {
+    color: #ebedef !important;
+  }
+
+  /* The dropdown arrow icon on the right */
+  .p-select .p-select-dropdown {
+    color: #dadfe8 !important;
+  }
+
+  /* 2. The popup panel (the list of aircraft that opens up) */
+  .p-select-panel {
+    background-color: #1a1a1a !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  /* The individual aircraft options in the list */
+  .p-select-panel .p-select-option {
+    color: #ebedef !important;
+    background-color: transparent !important;
+  }
+
+  /* Hover effect when moving mouse over options */
+  .p-select-panel .p-select-option:not(.p-select-option-disabled):hover {
+    background-color: #333333 !important;
+    color: #ffffff !important;
+  }
+
+  /* The currently selected aircraft in the list */
+  .p-select-panel .p-select-option.p-select-option-selected {
+    background-color: #4285F4 !important; /* Matches your blue Downtime KPI */
+    color: #ffffff !important;
+  }
+}
+
+
