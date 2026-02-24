@@ -56,27 +56,19 @@ export class Login implements OnInit, OnDestroy {
 
   showPassword = false;
 
-  // Keep your imports and existing properties (images, index, loginObj, etc.) exactly as they are.
   updateValue(form: NgForm) {
-    // 1. Validation: Don't send empty forms
-    // if (form.invalid) return console.log('Form is invalid');
-
     const loginRequest = {
       username: this.loginObj.emailId,
       password: this.loginObj.password,
     };
 
-    // 2. Send Creds to Backend
     this.http.post<any>('http://localhost:9090/auth/login', loginRequest).subscribe({
       next: (response: any) => {
         if (response) {
-          // SECURITY NOTE: We rely on the backend setting an HttpOnly Cookie for the JWT.
-          // We only store non-sensitive data here for the UI to use.
           localStorage.setItem('role', response.role);
           localStorage.setItem('userId', response.userId);
 
           const userRole = response.role.trim();
-          // 3. Role-Based Redirection
           switch (userRole) {
             case 'Admin':
               this.router.navigate(['/admin']);

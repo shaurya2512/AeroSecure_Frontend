@@ -66,8 +66,8 @@ export class ComplianceSafetyaudits {
       next: (data: any) => {
         this.statsCompliance.set(data);
         this.totalAudits = data.totalCount || 0;
-        this.totalCr = data.countByStatus['Compliant'] || 0;
-        this.totalNc = data.countByStatus['Non-Compliant'] || 0;
+        this.totalCr = data.countByStatus['COMPLIANT'] || 0;
+        this.totalNc = data.countByStatus['NON_COMPLIANT'] || 0;
 
         if (this.totalAudits > 0) {
           const percent = Math.round((this.totalCr / this.totalAudits) * 100);

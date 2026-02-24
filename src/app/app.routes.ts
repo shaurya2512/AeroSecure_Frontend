@@ -68,7 +68,7 @@ export const routes: Routes = [
   {
     path: 'eng-dash',
     canActivate: [authGuard],
-    data: { roles: ['Engineer', 'Admin'] },
+    data: { roles: ['Engineer'] },
     loadComponent: () =>
       import('./Components/engineer-dashboard/engineer-dashboard').then((m) => m.EngineerDashboard),
   },
