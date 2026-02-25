@@ -26,10 +26,17 @@ export class FleetService {
     // Instead of looking in a local array, call the API via the AircraftService
     // This ensures that even if you refresh the page, the data is fetched from SQL
     return this.aircraftService
-      .getAllAircrafts()
-      .pipe(map((aircrafts) => aircrafts.find((a) => a.aircraftId === id)));
+      .getAllAircrafts(0,100)
+      .pipe(map((data :any) => {
+
+        // Access 'content' because the backend returns a Page object
+        const list = data.content || [];
+        return list.find((a:any) => a.aircraftId == id);
+      })
+    );
   }
 
+ 
 
   updateAircraftStatus(id: string, newStatus: string): Observable<any> {
   // This matches the @PatchMapping("/api/update-status/{id}") in your controller

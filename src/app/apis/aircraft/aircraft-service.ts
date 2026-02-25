@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
+import { PageResponse } from '../../Components/maintenanceSchedulling/maintenancePage.model';
+import { RegisteredAircraftsRecord } from '../../Components/aircraft-registration/aircraft.registration.model';
 
 @Injectable({
   providedIn: 'root',
@@ -15,9 +17,12 @@ export class AircraftService {
 
   public registeredAircrafts: any[] = [];
 
-  // 1. Fetch from Database
-  getAllAircrafts(): Observable<any[]> {
-    return this.http.get<any[]>(this.fetchUrl);
+  // 1. Fetch from Database with pagination
+
+  getAllAircrafts(page : number, size:number): Observable<PageResponse<RegisteredAircraftsRecord>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    
+    return this.http.get<PageResponse<RegisteredAircraftsRecord>>(this.fetchUrl, {params});
   }
 
   //2. Register new aircraft
@@ -26,6 +31,7 @@ export class AircraftService {
     //  Send to Spring Boot for SQL storage
     return this.http.post(this.apiUrl, data, { responseType: 'text' });
   }
+
 
   resetFormValues(formValues: FormGroup) {
     return formValues.reset();

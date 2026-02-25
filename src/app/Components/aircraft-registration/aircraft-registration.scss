@@ -289,6 +289,38 @@ h3.aircrafts-title {
   transform: translateY(-1px);
 }
 
+
+
+//css for the page navigation buttons 
+
+.pagebtn {
+  display: flex;
+  justify-content: center; /* Centers the buttons */
+  gap: 15px; /* Space between buttons */
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.pagebtn button {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: #4579b1; /* Primary Blue */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pagebtn button:disabled{
+background-color: rgba(159, 159, 159, 0.723);
+}
+
+
+
 /* CSS for Validators */
 
 .text-required > span {
