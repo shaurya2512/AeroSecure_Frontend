@@ -17,9 +17,13 @@ export class Maintenance implements OnInit {
   constructor(private maintenanceScheduleService: MaintenanceService) {}
   maintenanceScheduleDetail = signal<MaintenanceRecord[]>([]);
   newFleetTask = signal<NewFleetTask[]>([]);
-  // value: any;
+
+
+  
+
 
   ngOnInit() {
+    this.fetchMaintenanceTasks();
     this.maintenanceScheduleService.getMaintenanceTasks(this.pageNumber, this.pageSize).subscribe({
       next: (data) => {
         this.maintenanceScheduleDetail.set(data.content);
@@ -33,6 +37,19 @@ export class Maintenance implements OnInit {
     });
   }
 
+  // Centralized fetch method
+  fetchMaintenanceTasks() {
+    this.maintenanceScheduleService
+      .getMaintenanceTasks(this.pageNumber, this.pageSize)
+      .subscribe({
+        next: (data) => {
+          this.maintenanceScheduleDetail.set(data.content);
+          this.totalPages = data.totalPages; // Store total pages from backend
+        },
+        error: (err) => console.error('Error fetching tasks', err)
+      });
+  }
+
   // dataValue = this.maintenanceScheduleDeatil;
 
   toggleState = () => {
@@ -43,19 +60,16 @@ export class Maintenance implements OnInit {
   maintenanceUpdate = signal<boolean>(false);
   updateMaintenanceDetail(bolValue: boolean) {
     this.maintenanceUpdate.set(bolValue);
-    if (bolValue === true) {
-      setTimeout(() => {
-        this.maintenanceScheduleService
-          .getMaintenanceTasks(this.pageNumber, this.pageSize)
-          .subscribe({
-            next: (data) => {
-              this.maintenanceScheduleDetail.set(data.content);
-            },
-            error: (err) => console.error('Error refreshing tasks', err),
-          });
-      }, 300);
-    }
+   // If the assignment was successful, refresh the list
+  if (bolValue === true) {
+    // Reset to page 0 so the user sees the newly assigned task immediately
+    this.pageNumber = 0; 
+    
+    // Reused the centralized fetch method instead of rewriting the subscribe block
+    this.fetchMaintenanceTasks();
   }
+  }
+
 
   //update the new fleet task
   showValue = signal<boolean>(true);
@@ -79,7 +93,9 @@ export class Maintenance implements OnInit {
     this.id.set(num);
     this.maintenanceScheduleService.getFilterData(this.id()).subscribe({
       next: (data) => {
+
         this.maintenanceScheduleDetail.set(data);
+        
       },
     });
   }
@@ -87,31 +103,21 @@ export class Maintenance implements OnInit {
   //next and previous page function
   pageNumber: number = 0;
   pageSize: number = 4;
+      totalPages: number = 0;
+
   nextpage() {
-    this.pageNumber++;
-    setTimeout(() => {
-      this.maintenanceScheduleService
-        .getMaintenanceTasks(this.pageNumber, this.pageSize)
-        .subscribe({
-          next: (data) => {
-            this.maintenanceScheduleDetail.set(data.content);
-          },
-          error: (err) => console.error('Error refreshing tasks', err),
-        });
-    }, 300);
+
+   
+    if (this.pageNumber < this.totalPages - 1) {
+      this.pageNumber++;
+      this.fetchMaintenanceTasks();
+    }
   }
 
   previousPage() {
-    this.pageNumber--;
-    setTimeout(() => {
-      this.maintenanceScheduleService
-        .getMaintenanceTasks(this.pageNumber, this.pageSize)
-        .subscribe({
-          next: (data) => {
-            this.maintenanceScheduleDetail.set(data.content);
-          },
-          error: (err) => console.error('Error refreshing tasks', err),
-        });
-    }, 300);
+  if (this.pageNumber > 0) {
+      this.pageNumber--;
+      this.fetchMaintenanceTasks();
+    }
   }
 }

@@ -62,8 +62,9 @@
       </tbody>
     </table>
     <div class="pagebtn">
-      <button type="button" (click)="previousPage()">prev</button>
-      <button type="button" (click)="nextpage()">next</button>
+      <button type="button" (click)="previousPage()" [disabled]="pageNumber === 0">Prev</button>
+      <span>Page {{ pageNumber + 1 }} of {{ totalPages }}</span>
+      <button type="button" (click)="nextpage()" [disabled]="pageNumber >= totalPages - 1">Next</button>
     </div>
 
     <!-- <div>{{ maintenanceScheduleDeatil | json }}</div> -->
