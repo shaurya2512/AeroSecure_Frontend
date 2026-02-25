@@ -1,44 +1,59 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { PopoverModule } from 'primeng/popover';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, CommonModule, PopoverModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
 export class Navbar {
-  // Inject HttpClient
   http = inject(HttpClient);
   router = inject(Router);
+
+  firstName = signal<string>('');
+  lastName = signal<string>('');
+  role = signal<string>('');
+
+  baseUrl = 'http://localhost:9090/auth';
+
+  ngOnInit() {
+    this.http.get<any>(`${this.baseUrl}/getUserData`).subscribe({
+      next: (data) => {
+        this.firstName.set(data.firstName);
+        this.lastName.set(data.lastName);
+        this.role.set(data.role);
+      },
+      error: (err) => {
+        console.error('Failed to load user profile', err);
+      },
+    });
+  }
 
   logout() {
     this.http
       .post(
-        'http://localhost:9090/auth/logout',
+        `${this.baseUrl}/public/logout`,
         {},
         {
-          withCredentials: true, // Keep this! It deletes the cookie.
-          responseType: 'text', // <--- ADD THIS LINE (The Fix)
+          withCredentials: true,
+          responseType: 'text',
         },
       )
       .subscribe({
         next: (response) => {
-          // console.log('Logout success:', response); // Now you can see the text!
           alert(response);
 
-          // Clear frontend data
           localStorage.removeItem('role');
           localStorage.removeItem('userId');
 
-          // Redirect to Login
           this.router.navigate(['/']);
         },
         error: (err) => {
           console.error('Logout failed', err);
-          // Force logout anyway
           localStorage.clear();
           this.router.navigate(['/']);
         },

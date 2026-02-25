@@ -4,11 +4,40 @@
   </div>
 
   <div class="nav-right">
-    <span class="role">Admin</span>
+    <div class="profile-menu-container">
+      <div class="profile-trigger" (click)="op.toggle($event)">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
 
-    <button class="logout-btn" (click)="logout()">
-      <i class="fa-solid fa-right-from-bracket"></i>
-      Logout
-    </button>
+      <p-popover #op [style]="{ width: '200px', padding: '0' }">
+        <div class="custom-popup-content">
+          <div class="user-info">
+            <h4 class="user-name">Name : {{ firstName() }} {{ lastName() }}</h4>
+            <p class="user-role-text">
+              <strong>Role : {{ role() }}</strong>
+            </p>
+          </div>
+
+          <div class="popup-footer">
+            <button class="logout-btn" (click)="logout()">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+      </p-popover>
+    </div>
   </div>
 </nav>

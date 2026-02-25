@@ -62,7 +62,7 @@ export class Login implements OnInit, OnDestroy {
       password: this.loginObj.password,
     };
 
-    this.http.post<any>('http://localhost:9090/auth/login', loginRequest).subscribe({
+    this.http.post<any>('http://localhost:9090/auth/public/login', loginRequest).subscribe({
       next: (response: any) => {
         if (response) {
           localStorage.setItem('role', response.role);

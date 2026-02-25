@@ -8,21 +8,13 @@
   padding: 0 24px;
   background: linear-gradient(90deg, #0d1b2a, #1b263b);
   color: #ffffff;
-
-  .nav-left {
-    span {
-      cursor: pointer;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
-  }
 }
 
 .brand {
   font-size: 24px;
   font-weight: 600;
+  cursor: pointer;
+  user-select: none;
 }
 
 .nav-right {
@@ -31,25 +23,83 @@
   gap: 16px;
 }
 
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.profile-trigger svg {
+  width: 28px;
+  height: 28px;
+}
+
 .role {
   font-size: 22px;
   opacity: 0.9;
 }
 
+.profile-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+::ng-deep .p-popover .p-popover-content {
+  padding: 0 !important;
+}
+
+.custom-popup-content {
+  background: #ffffff;
+  color: #333;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.user-info {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+  background: #f8f9fa;
+}
+
+.user-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0d1b2a;
+}
+
+.user-role-text {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.popup-footer {
+  padding: 12px;
+}
+
 .logout-btn {
+  width: 100%;
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 6px;
-  background: $bg-light;
-  border: 1px solid $primary-navy;
-  color: $primary-navy;
-  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid #0d1b2a;
+  color: #0d1b2a;
+  padding: 8px 12px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
+  transition: all 0.2s ease;
 }
 
 .logout-btn:hover {
-  background: #ff6b6b;
+  background: linear-gradient(90deg, #0d1b2a, #1b263b);
   color: #ffffff;
+  border-color: linear-gradient(90deg, #17283b, #2c426a);
 }
