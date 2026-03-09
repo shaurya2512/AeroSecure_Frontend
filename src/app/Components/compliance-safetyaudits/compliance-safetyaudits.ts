@@ -122,13 +122,6 @@ export class ComplianceSafetyaudits {
         aircraftId: selectedTask.aircraftId,
         maintenanceId: selectedTask.maintenanceId,
       });
-
-      this.complianceForm.get('aircraftId')?.disable();
-      this.complianceForm.get('maintenanceId')?.disable();
-    } else {
-      this.complianceForm.reset();
-      this.complianceForm.get('aircraftId')?.enable();
-      this.complianceForm.get('maintenanceId')?.enable();
     }
   }
 }

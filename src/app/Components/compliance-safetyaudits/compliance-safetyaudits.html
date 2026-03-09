@@ -135,7 +135,13 @@
     <form [formGroup]="complianceForm" (ngSubmit)="submitAudit()">
       <div class="form-group">
         <label>AircraftId:</label>
-        <input type="text" formControlName="aircraftId" name="aircraftId" id="aircraftId" />
+        <input
+          type="text"
+          formControlName="aircraftId"
+          name="aircraftId"
+          id="aircraftId"
+          readonly
+        />
       </div>
       <div class="form-group">
         <label>MaintenanceID:</label>
@@ -144,6 +150,7 @@
           formControlName="maintenanceId"
           name="maintenanceId"
           id="maintenanceId"
+          readonly
         />
       </div>
       <div class="form-group">
