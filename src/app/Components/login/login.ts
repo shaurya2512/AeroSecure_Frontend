@@ -49,7 +49,7 @@ export class Login implements OnInit, OnDestroy {
     return `linear-gradient(rgba(30,27,53,.55), rgba(30,27,53,.55)), url(${img})`;
   }
 
-  loginObj = { emailId: '', password: '' };
+  loginObj = { usernameId: '', password: '' };
   router = inject(Router);
 
   http = inject(HttpClient);
@@ -58,7 +58,7 @@ export class Login implements OnInit, OnDestroy {
 
   updateValue(form: NgForm) {
     const loginRequest = {
-      username: this.loginObj.emailId,
+      username: this.loginObj.usernameId,
       password: this.loginObj.password,
     };
 
