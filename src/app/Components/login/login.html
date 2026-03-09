@@ -27,10 +27,10 @@
             required
             [(ngModel)]="loginObj.usernameId"
             name="usernameId"
-            #email="ngModel"
+            #username="ngModel"
           />
-          <div class="error" *ngIf="email.invalid && email.touched">
-            <small *ngIf="email.errors?.['required']"> Email is required </small>
+          <div class="error" *ngIf="username.invalid && username.touched">
+            <small *ngIf="username.errors?.['required']"> Username is required </small>
           </div>
         </div>
 
