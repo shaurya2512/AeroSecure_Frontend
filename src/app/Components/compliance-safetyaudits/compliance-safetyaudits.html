@@ -135,17 +135,7 @@
     <form [formGroup]="complianceForm" (ngSubmit)="submitAudit()">
       <div class="form-group">
         <label>AircraftId:</label>
-        @if (newMaintenanceCompleted() && newMaintenanceCompleted().length > 0) {
-          <select formControlName="aircraftId" name="aircraftId" id="aircraftId">
-            @for (aircraft of newMaintenanceCompleted(); track $index) {
-              <option [value]="aircraft.aircraftId">{{ aircraft.aircraftId }}</option>
-            }
-          </select>
-        } @else {
-          <select disabled>
-            <option>Loading aircraft data...</option>
-          </select>
-        }
+        <input type="text" formControlName="aircraftId" name="aircraftId" id="aircraftId" />
       </div>
       <div class="form-group">
         <label>MaintenanceID:</label>
