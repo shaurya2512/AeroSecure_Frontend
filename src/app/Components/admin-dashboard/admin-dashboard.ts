@@ -10,12 +10,4 @@ import { MaintenanceService } from '../../apis/maintenance/maintenance-service';
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.scss',
 })
-export class AdminDashboard {
-  adminName = '';
-
-  constructor(private DataServe: MaintenanceService) {}
-
-  ngOnInit() {
-    this.adminName = this.DataServe.update();
-  }
-}
+export class AdminDashboard {}
